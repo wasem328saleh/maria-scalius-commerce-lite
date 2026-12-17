@@ -34,6 +34,7 @@ export interface ObjectFieldContext {
 const WORDS: Record<NewsletterLanguage, { yes: string; no: string; locale: string }> = {
   en: { yes: "Yes", no: "No", locale: "en-GB" },
   bn: { yes: "হ্যাঁ", no: "না", locale: "bn-BD" },
+  ar: { yes: "نعم", no: "لا", locale: "ar-AE" },
 };
 
 const COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;

@@ -7,6 +7,7 @@ import { isProductRecommendations } from "./recommendation-shape";
 const TITLES = {
   en: { also_bought: "Customers also bought", popular: "Popular right now", new_arrivals: "New arrivals", similar: "You might also like" },
   bn: { also_bought: "ক্রেতারা এগুলোও কিনেছেন", popular: "এখন জনপ্রিয়", new_arrivals: "নতুন এসেছে", similar: "আপনার পছন্দ হতে পারে" },
+  ar: { also_bought: "اشترى العملاء أيضًا", popular: "رائج الآن", new_arrivals: "وصل حديثًا", similar: "قد يعجبك أيضًا" },
 } as const;
 
 /**
@@ -15,7 +16,8 @@ const TITLES = {
  * page's language (Bangla on a Bangla page).
  */
 export function recommendationTitle(reason: ProductRecommendationReason, language: string = pageLanguage()): string {
-  const titles = language.toLowerCase().startsWith("bn") ? TITLES.bn : TITLES.en;
+  const base = language.toLowerCase().split(/[-_]/)[0];
+  const titles = base === "ar" ? TITLES.ar : base === "bn" ? TITLES.bn : TITLES.en;
   switch (reason) {
     case "also_bought":
       return titles.also_bought;

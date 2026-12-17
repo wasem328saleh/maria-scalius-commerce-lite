@@ -49,10 +49,10 @@ export function Marquee({ settings, context }: SectionProps<MarqueeSettings>) {
   // it works before any script, by keyboard (Space) and by touch, and its
   // state holds until the buyer changes it (hover only pauses for a moment).
   // Under reduced motion nothing moves and the control is not drawn.
-  const pause = t(context, { en: "Pause moving text", bn: "চলমান লেখা থামান" });
+  const pause = t(context, { en: "Pause moving text", bn: "চলমান লেখা থামান", ar: "إيقاف النص المتحرك" });
   return (
     <section class={cx("noor-marquee", `speed-${choice(settings.speed, ["slow", "normal", "fast"] as const, "normal")}`, `style-${choice(settings.style, ["solid", "plain", "outline"] as const, "solid")}`)}
-      aria-label={t(context, { en: "Highlights", bn: "হাইলাইট" })}>
+      aria-label={t(context, { en: "Highlights", bn: "হাইলাইট", ar: "أبرز المزايا" })}>
       <div class="noor-marquee-view">
         <div class="noor-marquee-track">{run(false)}{run(true)}</div>
       </div>
@@ -82,7 +82,7 @@ export function Promises({ settings, context }: SectionProps<PromisesSettings>) 
   if (items.length === 0) return null;
   const style = choice(settings.style, ["strip", "cards", "centered"] as const, "strip");
   return (
-    <Section name="promises" tone={settings.tone} space={settings.spacing} label={text(settings.heading) ? null : t(context, { en: "Our promises", bn: "আমাদের প্রতিশ্রুতি" })}>
+    <Section name="promises" tone={settings.tone} space={settings.spacing} label={text(settings.heading) ? null : t(context, { en: "Our promises", bn: "আমাদের প্রতিশ্রুতি", ar: "وعودنا" })}>
       <SectionHead eyebrow={text(settings.eyebrow)} heading={text(settings.heading)} align={style === "strip" ? "start" : "center"} context={context} />
       <ul class={cx("noor-promise-list", `is-${style}`, `count-${Math.min(items.length, 6)}`)}>
         {items.map((item) => (
@@ -211,7 +211,7 @@ export function Testimonials({ settings, context }: SectionProps<TestimonialsSet
       <SectionHead eyebrow={text(settings.eyebrow)} heading={heading} context={context}>
         {text(settings.summary) ? <p class="noor-review-summary"><span aria-hidden="true">★★★★★</span> <span {...editable(context, "summary")}>{settings.summary}</span></p> : null}
       </SectionHead>
-      {style === "row" ? <Rail label={heading ?? t(context, { en: "Reviews", bn: "রিভিউ" })} context={context}>{list}</Rail> : list}
+      {style === "row" ? <Rail label={heading ?? t(context, { en: "Reviews", bn: "রিভিউ", ar: "المراجعات" })} context={context}>{list}</Rail> : list}
     </Section>
   );
 }
@@ -290,7 +290,7 @@ export function VideoFeature({ settings, context }: SectionProps<VideoSettings>)
   const video = url ? (
     <video class="noor-cover" src={url} poster={settings.poster?.url} preload="none" playsinline
       controls muted={settings.autoplay} loop={settings.autoplay}
-      aria-label={text(settings.heading) ?? t(context, { en: "Video", bn: "ভিডিও" })} />
+      aria-label={text(settings.heading) ?? t(context, { en: "Video", bn: "ভিডিও", ar: "فيديو" })} />
   ) : null;
   const frame = (
     <div class="noor-video-frame">
@@ -336,7 +336,7 @@ export function Gallery({ settings, context }: SectionProps<GallerySettings>) {
       <ul class={cx("noor-wall", `count-${images.length}`)}>
         {images.map((entry) => {
           const photo = <Image image={entry.image} sizes="(min-width: 1024px) 16vw, 33vw" class="noor-cover" />;
-          return <li>{text(entry.link) ? <a href={entry.link!} aria-label={text(entry.image?.alt) ? undefined : t(context, { en: "Open gallery link", bn: "গ্যালারির লিংক খুলুন" })}>{photo}</a> : photo}</li>;
+          return <li>{text(entry.link) ? <a href={entry.link!} aria-label={text(entry.image?.alt) ? undefined : t(context, { en: "Open gallery link", bn: "গ্যালারির লিংক খুলুন", ar: "فتح رابط المعرض" })}>{photo}</a> : photo}</li>;
         })}
       </ul>
     </Section>
@@ -369,7 +369,7 @@ export function SignupCall({ settings, context }: SectionProps<SignupSettings>) 
           {text(settings.text) ? <p class="noor-lede" {...editable(context, "text")}>{settings.text}</p> : null}
           <div class="noor-actions-row">
             <Button href={text(settings.link) ?? "/newsletter"} variant={settings.tone === "soft" || !settings.tone ? "solid" : "light"} editableKey="button" context={context} icon>
-              {text(settings.button) ?? t(context, { en: "Sign up", bn: "সাইন আপ" })}
+              {text(settings.button) ?? t(context, { en: "Sign up", bn: "সাইন আপ", ar: "اشترك" })}
             </Button>
           </div>
         </div>

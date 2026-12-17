@@ -4,6 +4,7 @@
 // where the card was sent (a masked contact from the API). The code reaches the
 // recipient by email or SMS, and the owner can show it under Account → Gift cards.
 import { pageDigits } from "@/lib/checkout-text";
+import { ltr } from "@/lib/bidi";
 import { escapeHtml } from "@scalius/shared/html-escape";
 import { formatMoney } from "@/lib/currency";
 import type { LineExtrasContext, OrderLine } from "@/lib/order-line-extras";
@@ -36,6 +37,12 @@ const GIFT_CARD_LINE_COPY = {
     sentTo: "{contact}-এ পাঠানো হয়েছে",
     sentToYou: "আপনাকে পাঠানো হয়েছে",
     showCode: "গিফট কার্ড পেজে কোড দেখুন",
+  },
+  ar: {
+    card: "بطاقة هدية {card} · {amount}",
+    sentTo: "أُرسلت إلى {contact}",
+    sentToYou: "أُرسلت إليك",
+    showCode: "عرض الرمز في بطاقات الهدايا",
   },
 } as const;
 
@@ -77,9 +84,10 @@ export function readLineGiftCards(value: unknown): LineGiftCard[] {
 
 /** "Gift card •••• 7K2Q · ৳500" */
 export function lineGiftCardText(card: LineGiftCard): string {
+  const amount = formatMoney(card.initialAmount, { code: card.currencyCode });
   return giftCardLineCopy().card
     .replace("{card}", `•••• ${pageDigits(card.last4)}`)
-    .replace("{amount}", formatMoney(card.initialAmount, { code: card.currencyCode }));
+    .replace("{amount}", storefrontLanguage(pageLanguage()) === "ar" ? ltr(amount) : amount);
 }
 
 /** "Sent to r•••@gmail.com" or "Sent to you". */

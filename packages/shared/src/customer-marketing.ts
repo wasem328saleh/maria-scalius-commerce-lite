@@ -31,21 +31,33 @@ export const ACCOUNT_MARKETING_COPY = {
     text: "কোন মাধ্যমে নতুন খবর ও অফার পাবেন তা বেছে নিন। অর্ডার ও ডেলিভারির খবর সবসময় পাবেন।",
     channelLabel: { email: "ইমেইল", sms: "এসএমএস", whatsapp: "হোয়াটসঅ্যাপ", push: "ব্রাউজারে খবর ও অফার (অর্ডারের খবর থেকে আলাদা)" },
   },
+  ar: {
+    heading: "أخبار وعروض",
+    text: "اختر الطريقة التي نرسل بها إليك الأخبار والعروض. تصل إليك تحديثات الطلب والتوصيل دائمًا.",
+    channelLabel: { email: "البريد الإلكتروني", sms: "الرسائل النصية", whatsapp: "واتساب", push: "أخبار وعروض المتصفح (منفصلة عن تحديثات الطلب)" },
+  },
 } as const;
 
 export const NEWSLETTER_MARKETING_COPY = {
   en: "Choose channels for news and offers. Unsubscribe anytime.",
   bn: "খবর ও অফার পেতে মাধ্যম বেছে নিন। যেকোনো সময় আনসাবস্ক্রাইব করতে পারবেন।",
+  ar: "اختر قنوات الأخبار والعروض. يمكنك إلغاء الاشتراك في أي وقت.",
 } as const;
 
+/** The marketing copy's language: Arabic for `ar`, Bangla for `bn`, else English. */
+function marketingCopyLocale(language: unknown): "en" | "bn" | "ar" {
+  const base = checkoutLanguageBaseCode(language);
+  return base === "ar" ? "ar" : base === "bn" ? "bn" : "en";
+}
+
 export function newsletterMarketingConsentText(language: unknown, channels: readonly (typeof MARKETING_CONTACT_CHANNELS)[number][]): string {
-  const locale = checkoutLanguageBaseCode(language) === "bn" ? "bn" : "en";
+  const locale = marketingCopyLocale(language);
   return `${NEWSLETTER_MARKETING_COPY[locale]} [${channels.map((channel) => ACCOUNT_MARKETING_COPY[locale].channelLabel[channel]).join(", ")}]`;
 }
 
 /** The visible heading, explanation and selected channel, never the checkout label. */
 export function accountMarketingConsentText(language: unknown, channel: MarketingChannel): string {
-  const copy = ACCOUNT_MARKETING_COPY[checkoutLanguageBaseCode(language) === "bn" ? "bn" : "en"];
+  const copy = ACCOUNT_MARKETING_COPY[marketingCopyLocale(language)];
   return `${copy.heading}: ${copy.text} [${copy.channelLabel[channel]}]`;
 }
 
@@ -166,9 +178,15 @@ export const DEFAULT_MARKETING_CONSENT_SETTINGS: MarketingConsentSettings = {
   emailDoubleOptIn: true,
 };
 
-/** The label for a storefront language (`bn` or anything else → English). */
+/** The label for a storefront language (`bn` → Bangla, else English). */
 export function marketingConsentLabel(settings: MarketingConsentSettings, language: string | null | undefined): string {
   return language?.toLowerCase().startsWith("bn") ? settings.checkout.label.bn : settings.checkout.label.en;
+}
+
+/** The consent copy's language: `ar` for Arabic pages, else `bn` for Bangla, else `en`. */
+export type MarketingConsentLanguage = "en" | "bn" | "ar";
+export function marketingConsentLanguage(language: unknown): MarketingConsentLanguage {
+  return marketingCopyLocale(language);
 }
 
 // ── Tags ──────────────────────────────────────────────────────────────────

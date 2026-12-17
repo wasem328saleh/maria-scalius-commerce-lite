@@ -18,6 +18,11 @@ const UNAVAILABLE_COPY = {
     message: "পেজটি লোড হয়নি। একটু পরে আবার চেষ্টা করুন।",
     retry: "আবার চেষ্টা করুন",
   },
+  ar: {
+    title: "سنعود بعد قليل",
+    message: "لم تُحمَّل هذه الصفحة. حاول مرة أخرى بعد لحظات.",
+    retry: "حاول مرة أخرى",
+  },
 } as const;
 
 export interface StorefrontUnavailableOptions {
@@ -46,7 +51,8 @@ export function storefrontDataUnavailableResponse(
   message?: string,
   options: StorefrontUnavailableOptions = {},
 ): Response {
-  const lang = options.lang?.toLowerCase().startsWith("bn") ? "bn" : "en";
+  const base = options.lang?.toLowerCase().split(/[-_]/)[0];
+  const lang = base === "ar" ? "ar" : base === "bn" ? "bn" : "en";
   const copy = UNAVAILABLE_COPY[lang];
   const safeMessage = escapeHtml(lang === "en" && message ? message : copy.message);
   const storeName = options.storeName?.trim() ? escapeHtml(options.storeName.trim()) : null;

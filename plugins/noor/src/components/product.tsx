@@ -29,7 +29,7 @@ export function ProductPage({ settings, data, context }: ProductMainProps<Produc
     <section class="noor-s noor-s-pdp" data-tone="plain" data-space="s">
       <div class="noor-wrap">
         {settings.show_breadcrumbs && crumbs.length > 1 ? (
-          <nav class="noor-crumbs" aria-label={t(context, { en: "Breadcrumb", bn: "ব্রেডক্রাম্ব" })}>
+          <nav class="noor-crumbs" aria-label={t(context, { en: "Breadcrumb", bn: "ব্রেডক্রাম্ব", ar: "مسار التنقل" })}>
             <ol>
               {crumbs.map((crumb, index) => index < crumbs.length - 1
                 ? <li><a href={crumb.url}>{crumb.title}</a><Icon name="chevron" size={12} /></li>

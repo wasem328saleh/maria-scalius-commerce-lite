@@ -4,6 +4,7 @@
 // already in the page's digits (lib/buyer-uploads/model.ts).
 import { storefrontLanguage } from "./storefront-language";
 import { pageLanguage } from "./store-time-zone";
+import { ltr } from "./bidi";
 import { BUYER_REFUSAL_WORDS } from "./buyer-refusal-words";
 
 export interface BuyerUploadCopy {
@@ -79,7 +80,30 @@ const BN: BuyerUploadCopy = {
   wait: "ফাইল আপলোড শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
 };
 
-const COPY = { en: EN, bn: BN } as const;
+const AR: BuyerUploadCopy = {
+  chooseFile: "اختر ملفًا",
+  chooseFiles: "اختر الملفات",
+  or: "أو",
+  hint: (types, size, count) => count ? `${types}، كل ملف حتى ${size}، بحد أقصى ${count} ملفات` : `${types}، حتى ${size}`,
+  uploading: (percent) => `جارٍ الرفع ${ltr(percent)}`,
+  uploaded: "تم الرفع",
+  remove: "إزالة",
+  removeFor: (name) => `إزالة ${name}`,
+  removed: (name) => `أُزيل ${name}`,
+  keptFile: (position) => `الملف المرفوع ${position}`,
+  typeNotAccepted: (types) => `لا يُقبل هذا النوع من الملفات. اختر ملف ${types}.`,
+  tooLarge: (size) => `الملف كبير جدًا. اختر ملفًا حتى ${size}.`,
+  tooMany: (count) => `يمكن إضافة حتى ${count} ملفات. أزل ملفًا لإضافة آخر.`,
+  full: (count) => `أُضيف ${count} من أصل ${count} ملفات.`,
+  failed: "تعذّر رفع الملف. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+  rateLimited: "عمليات الرفع سريعة جدًا. انتظر قليلًا وحاول مرة أخرى.",
+  uploadsPending: BUYER_REFUSAL_WORDS.ar.uploadsPending,
+  inputUnknown: "لا يمكن استقبال ملف لهذا الحقل الآن. حدّث الصفحة وحاول مرة أخرى.",
+  required: (field) => `ارفع ملفًا لـ ${field}.`,
+  wait: "انتظر حتى يكتمل رفع ملفك.",
+};
+
+const COPY = { en: EN, bn: BN, ar: AR } as const;
 
 /** The upload control's words in the page's language (Bangla on a Bangla page). */
 export function buyerUploadCopy(language: string = pageLanguage()): BuyerUploadCopy {

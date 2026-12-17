@@ -71,9 +71,38 @@ const PAYMENT_METHOD_COPY_BN: AccountPaymentMethodCopy = {
   },
 };
 
-/** The section's words in the page's language (Bangla on a Bangla page). */
+const PAYMENT_METHOD_COPY_AR: AccountPaymentMethodCopy = {
+  heading: "طرق الدفع المحفوظة",
+  text: "بطاقات محفوظة للرسوم التي وافقت عليها، مثل تجديد الاشتراك. أزل بطاقة ولن يتمكن أحد من الخصم منها مجددًا.",
+  card: "بطاقة",
+  ending: "تنتهي بـ {last4}",
+  expires: "تنتهي في {date}",
+  expired: "انتهت في {date}",
+  savedFor: "محفوظة لـ {option}",
+  remove: "إزالة",
+  removeTitle: "إزالة طريقة الدفع هذه؟",
+  removeNote: "لن يتمكن أحد من الخصم منها مجددًا. سيحتاج أي اشتراك يستخدمها إلى طريقة دفع أخرى.",
+  removeConfirm: "إزالة طريقة الدفع",
+  removed: "أُزيلت طريقة الدفع.",
+  removeFailed: "تعذّرت إزالة طريقة الدفع الآن. حاول مرة أخرى بعد لحظات.",
+  removeRefused: "لم يسمح مزوّد الدفع بإزالتها. تواصل مع المتجر للمساعدة.",
+  brands: {
+    visa: "فيزا",
+    mastercard: "ماستركارد",
+    amex: "أمريكان إكسبريس",
+    discover: "ديسكفر",
+    jcb: "JCB",
+    unionpay: "يونيون باي",
+    diners: "داينرز كلوب",
+    maestro: "مايسترو",
+    rupay: "RuPay",
+  },
+};
+
+/** The section's words in the page's language (Arabic on an Arabic page, Bangla on a Bangla page). */
 export function accountPaymentMethodCopy(language: string = pageLanguage()): AccountPaymentMethodCopy {
-  return storefrontLanguage(language) === "bn" ? PAYMENT_METHOD_COPY_BN : PAYMENT_METHOD_COPY_EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? PAYMENT_METHOD_COPY_AR : lang === "bn" ? PAYMENT_METHOD_COPY_BN : PAYMENT_METHOD_COPY_EN;
 }
 
 const BRAND_ALIASES: Record<string, string> = {

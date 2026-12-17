@@ -43,6 +43,7 @@ import { stripeErrorCopyKey, type StripeError } from "@/lib/checkout/stripe-erro
 import { followColorScheme, stripeCardStyle } from "@/lib/stripe-card-style";
 import { isPaymentMethodIdShape } from "@/lib/payment-method-id";
 import { escapeHtml } from "@scalius/shared/html-escape";
+import { ltr } from "@/lib/bidi";
 import { fromMinor } from "@scalius/shared/money";
 
 import { ENGLISH_CHECKOUT_LANGUAGE_DATA, type CheckoutLanguageData } from "@scalius/shared/checkout-language";
@@ -756,12 +757,12 @@ function renderItemsAndSummary(detail: AccountOrderDetail): void {
         ].join(""),
         "delivery",
       ),
-      ...lines.map((line) => row(line.label, cell(`−${money(line.amount)}`, "text-foreground"), "discount")),
+      ...lines.map((line) => row(line.label, cell(ltr(`−${money(line.amount)}`), "text-foreground"), "discount")),
       tax > 0 ? row(order.pricesIncludeTax ? words.taxIncluded(order.taxLabel || words.tax) : order.taxLabel || words.tax, cell(minor(tax)), "tax") : "",
       row(words.total, cell(minor(order.totalAmountMinor ?? 0)), "total"),
       // Gift cards are payment: one row per card after the total, then what is left.
       ...giftCardTenders.map((tender) =>
-        row(receiptGiftCardTenderLabel(tender, copy), cell(`−${money(tender.amount)}`, "text-foreground"), "paid")),
+        row(receiptGiftCardTenderLabel(tender, copy), cell(ltr(`−${money(tender.amount)}`), "text-foreground"), "paid")),
       giftCardTenders.length > 0 && paymentLine.balanceDue > 0
         ? row(paymentLine.balanceLabel, cell(money(paymentLine.balanceDue), "font-medium text-foreground"), "due")
         : "",

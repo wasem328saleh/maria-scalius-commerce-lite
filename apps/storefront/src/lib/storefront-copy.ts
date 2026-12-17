@@ -6,11 +6,12 @@
 // chrome into its pages. Slices that move more strings here add keys to
 // both languages; the test fails when one language lacks a key.
 import type { ProductCondition } from "@scalius/shared/product-condition";
-import { CHROME_BN, CHROME_EN, type ChromeCopy } from "./chrome-copy";
-import { SEARCH_PALETTE_BN, SEARCH_PALETTE_EN, type SearchPaletteCopy } from "./search-palette-copy";
-import { SIGN_IN_BN, SIGN_IN_EN, type SignInCopy } from "./sign-in-copy";
+import { CHROME_AR, CHROME_BN, CHROME_EN, type ChromeCopy } from "./chrome-copy";
+import { SEARCH_PALETTE_AR, SEARCH_PALETTE_BN, SEARCH_PALETTE_EN, type SearchPaletteCopy } from "./search-palette-copy";
+import { SIGN_IN_AR, SIGN_IN_BN, SIGN_IN_EN, type SignInCopy } from "./sign-in-copy";
 
 import { priceCopy, type PriceCopy } from "./price-copy";
+import { ltr } from "./bidi";
 import type { StorefrontLanguage } from "./storefront-language";
 export { storefrontLanguage, type StorefrontLanguage } from "./storefront-language";
 
@@ -287,7 +288,100 @@ const BN: StorefrontCopy = {
   },
 };
 
-const COPY: Record<StorefrontLanguage, StorefrontCopy> = { en: EN, bn: BN };
+const AR: StorefrontCopy = {
+  price: priceCopy("ar"),
+  badge: { soldOut: "نفدت الكمية", new: "جديد" },
+  stock: {
+    inStock: "متوفر",
+    low: (count) => `لم يتبقَّ سوى ${count}`,
+    soldOut: "نفدت الكمية",
+    preOrder: "طلب مسبق",
+  },
+  rating: {
+    summary: (average, count, reviews) => `التقييم ${average} من 5 من ${count} ${reviews === 1 ? "مراجعة" : "مراجعات"}`,
+  },
+  card: {
+    addToCart: "أضف إلى السلة",
+    chooseOptions: "اختر الخيارات",
+    viewProduct: "عرض المنتج",
+    colours: (names) => `الألوان: ${names}`,
+    moreColours: (count, colours) => `${count} ${colours === 1 ? "لون آخر" : "ألوان أخرى"}`,
+    condition: { new: "جديد", refurbished: "مُجدَّد", used: "مستعمل" },
+    freeDelivery: "توصيل مجاني",
+    deliveryFrom: (fee) => `التوصيل من ${ltr(fee)}`,
+    products: "المنتجات",
+  },
+  section: {
+    viewAll: "عرض الكل",
+  },
+  productEmbed: {
+    buyNow: "اشترِ الآن",
+    missingProduct: (reference) => `تشير هذه الصفحة إلى منتج غير موجود في المتجر ("${reference}"). لن يرى المشترون شيئًا هنا: صحّح اختصار [product] أو أزله.`,
+  },
+  quickBuy: {
+    title: "جارٍ الإضافة إلى السلة…",
+    preparing: "جارٍ الإضافة إلى السلة وتجهيز الدفع…",
+    failed: "تعذّر تجهيز الشراء السريع. جارٍ العودة إلى السلة…",
+    continue: "المتابعة إلى الدفع",
+  },
+  chrome: CHROME_AR,
+  searchPalette: SEARCH_PALETTE_AR,
+  signIn: SIGN_IN_AR,
+  home: {
+    emptyHero: {
+      title: "أضف شريحة لعرض هذا القسم البارز",
+      text: "القسم البارز بلا شرائح لا يُظهر شيئًا في متجرك. أضف شريحة بصورتها في إعدادات هذا القسم.",
+    },
+    emptySection: {
+      title: "لا يوجد ما يُعرض في هذا القسم بعد",
+      text: "لن يراه المشترون حتى تضيف محتواه في إعدادات هذا القسم.",
+    },
+    emptyData: {
+      title: "لا توجد بيانات من متجرك لعرضها هنا بعد",
+      text: {
+        products: "يعرض هذا القسم منتجاتك. يراه المشترون بمجرد وجود منتجات منشورة.",
+        categories: "يعرض هذا القسم الفئات المذكورة فيه. يراه المشترون بمجرد نشر عدد كافٍ منها.",
+        brands: "يعرض هذا القسم علاماتك التجارية. يراه المشترون بمجرد وجود علامات منشورة لها منتجات.",
+        delivery: "يعرض هذا الشريط شروط التوصيل. يراه المشترون بمجرد إعداد طريقة توصيل.",
+        data: "يعرض هذا القسم بيانات متجرك. يراه المشترون بمجرد وجود بيانات لعرضها.",
+      },
+    },
+    featured: "مميز",
+    slideOf: (position, total) => `${position} من ${total}`,
+    goToSlide: (position) => `الانتقال إلى الشريحة ${position}`,
+    previousSlide: "الشريحة السابقة",
+    nextSlide: "الشريحة التالية",
+    pauseSlides: "إيقاف العرض التلقائي",
+    playSlides: "تشغيل العرض التلقائي",
+    banner: (position) => `اللافتة ${position}`,
+    promotion: (position) => `العرض ${position}`,
+    promotions: "العروض",
+    whyShop: "لماذا تتسوق معنا",
+    notices: "إشعارات المتجر",
+    aboutStore: "عن المتجر",
+    shopByCategory: "تسوّق حسب الفئة",
+    viewMore: "عرض المزيد",
+    shopAll: "تسوّق الكل",
+    newArrivals: "وصل حديثًا",
+    onSale: "على الخصم",
+    popular: "رائج الآن",
+    moreToExplore: "المزيد للاستكشاف",
+    endsIn: "ينتهي خلال",
+    endsOn: (date) => `ينتهي في ${date}`,
+    previousProducts: (title) => `منتجات سابقة في ${title}`,
+    nextProducts: (title) => `منتجات تالية في ${title}`,
+    shopByBrand: "تسوّق حسب العلامة التجارية",
+    questions: "أسئلة وأجوبة",
+    ourStory: "قصتنا",
+    highlights: "أبرز النقاط",
+    customersSay: "ماذا يقول العملاء",
+    storeServices: "خدمات المتجر",
+    shopBy: "تسوّق حسب",
+    loadMore: "عرض المزيد",
+  },
+};
+
+const COPY: Record<StorefrontLanguage, StorefrontCopy> = { en: EN, bn: BN, ar: AR };
 
 export function storefrontCopy(language: StorefrontLanguage): StorefrontCopy {
   return COPY[language];

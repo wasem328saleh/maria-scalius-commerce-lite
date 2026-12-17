@@ -61,7 +61,7 @@ function supportsOverlay(data: HeaderProps<HeaderSettings>["data"]): boolean {
 function Announcements({ items, context }: { items: Array<{ text: string; link: string | null }>; context: Context }) {
   if (items.length === 0) return null;
   return (
-    <div class="noor-announce" role="region" aria-label={t(context, { en: "Announcements", bn: "ঘোষণা" })}>
+    <div class="noor-announce" role="region" aria-label={t(context, { en: "Announcements", bn: "ঘোষণা", ar: "الإعلانات" })}>
       <ul class="noor-announce-list" data-announce-list>
         {items.map((item, index) => (
           <li data-active={index === 0 ? "" : undefined} aria-hidden={index === 0 ? undefined : "true"} inert={index !== 0}>
@@ -145,7 +145,7 @@ function Menu({ items, style, limit, context, current }: { items: StorefrontMenu
             )}
             {children.length > 0 && linked(item) ? (
               <button type="button" class="noor-nav-toggle" {...disclosure}>
-                <span class="noor-sr">{t(context, { en: `${item.title} menu`, bn: `${item.title} মেনু` })}</span>
+                <span class="noor-sr">{t(context, { en: `${item.title} menu`, bn: `${item.title} মেনু`, ar: `قائمة ${item.title}` })}</span>
                 <Icon name="down" size={14} />
               </button>
             ) : null}
@@ -175,8 +175,8 @@ function Menu({ items, style, limit, context, current }: { items: StorefrontMenu
           item that does not fit (the store's script moves it in, as it is). */}
       <li class="noor-nav-item noor-nav-more-item" data-nav-more data-disclosure-item hidden={extras.length === 0}>
         <button type="button" class="noor-nav-link noor-nav-more" data-nav-link data-disclosure="popup" aria-expanded="false" aria-controls="noor-nav-more"
-          aria-label={t(context, { en: "More menu items", bn: "আরও মেনু আইটেম" })}>
-          <span>{t(context, { en: "More", bn: "আরও" })}</span><Icon name="down" size={14} />
+          aria-label={t(context, { en: "More menu items", bn: "আরও মেনু আইটেম", ar: "المزيد من عناصر القائمة" })}>
+          <span>{t(context, { en: "More", bn: "আরও", ar: "المزيد" })}</span><Icon name="down" size={14} />
         </button>
         <div class="noor-drop noor-more" id="noor-nav-more" hidden>
           <ul class="noor-more-list" data-nav-more-list>
@@ -210,7 +210,7 @@ export function MenuLinks({ items, current = NO_CURRENT }: { items: StorefrontMe
 function DrawerMenu({ items, context, current, parent }: { items: StorefrontMenuItem[]; context: Context; current: MenuCurrent; parent?: StorefrontMenuItem }) {
   return (
     <ul class={parent ? undefined : "noor-drawer-list"}>
-      {parent && linked(parent) ? <li><a href={parent.url} aria-current={pageOnly(current, parent)}>{t(context, { en: `All ${parent.title}`, bn: `সব ${parent.title}` })}</a></li> : null}
+      {parent && linked(parent) ? <li><a href={parent.url} aria-current={pageOnly(current, parent)}>{t(context, { en: `All ${parent.title}`, bn: `সব ${parent.title}`, ar: `كل ${parent.title}` })}</a></li> : null}
       {items.map((item) => (
         <li>
           {item.children.length > 0 ? (
@@ -252,8 +252,8 @@ export function Header({ data, settings, context }: HeaderProps<HeaderSettings>)
                 <Slot name="header.actions" />
                 <Island name="landing-link" hydrate="idle">
                   <a class="noor-btn is-solid is-small" href={data.routes.search} data-noor-order-link
-                    data-order-label={text(settings.landing_label) ?? t(context, { en: "Order now", bn: "অর্ডার করুন" })}>
-                    {t(context, { en: "Shop", bn: "কেনাকাটা করুন" })}
+                    data-order-label={text(settings.landing_label) ?? t(context, { en: "Order now", bn: "অর্ডার করুন", ar: "اطلب الآن" })}>
+                    {t(context, { en: "Shop", bn: "কেনাকাটা করুন", ar: "تسوّق" })}
                   </a>
                 </Island>
               </div>
@@ -263,7 +263,7 @@ export function Header({ data, settings, context }: HeaderProps<HeaderSettings>)
       </div>
     );
   }
-  const searchLabel = t(context, { en: "Search", bn: "খুঁজুন" });
+  const searchLabel = t(context, { en: "Search", bn: "খুঁজুন", ar: "بحث" });
   const current = menuCurrent(context.page.path, data.store.url);
   // Phones get one search: the header's button when it shows one (with or
   // without the store's tab bar, which never repeats Search), else the drawer's field.
@@ -277,7 +277,7 @@ export function Header({ data, settings, context }: HeaderProps<HeaderSettings>)
         <header class={cx("noor-header", `is-${layout}`)}>
           <div class="noor-header-bar">
             <div class="noor-header-start">
-              <button type="button" class="noor-icon-btn noor-phone-only" popovertarget="noor-drawer" aria-label={t(context, { en: "Open menu", bn: "মেনু খুলুন" })}>
+              <button type="button" class="noor-icon-btn noor-phone-only" popovertarget="noor-drawer" aria-label={t(context, { en: "Open menu", bn: "মেনু খুলুন", ar: "فتح القائمة" })}>
                 <Icon name="menu" size={22} />
               </button>
               {layout === "center" && settings.show_search ? (
@@ -289,7 +289,7 @@ export function Header({ data, settings, context }: HeaderProps<HeaderSettings>)
             {logo}
             {/* Keep the desktop row bounded; More lists the rest. The drawer is the phone navigation. */}
             {data.menu.length > 0 ? (
-              <nav class="noor-nav noor-desk-only" aria-label={t(context, { en: "Main", bn: "প্রধান" })}>
+              <nav class="noor-nav noor-desk-only" aria-label={t(context, { en: "Main", bn: "প্রধান", ar: "الرئيسية" })}>
                 <Menu items={data.menu} style={choice(settings.menu_style, ["mega", "simple"] as const, "mega")} limit={layout === "center" ? 6 : 4} context={context} current={current} />
               </nav>
             ) : null}
@@ -301,11 +301,11 @@ export function Header({ data, settings, context }: HeaderProps<HeaderSettings>)
               ) : null}
               <Slot name="header.actions" />
               {settings.show_account ? (
-                <a class="noor-icon-btn noor-desk-only" href={data.routes.account} {...accountLink()} aria-label={t(context, { en: "Account", bn: "অ্যাকাউন্ট" })}>
+                <a class="noor-icon-btn noor-desk-only" href={data.routes.account} {...accountLink()} aria-label={t(context, { en: "Account", bn: "অ্যাকাউন্ট", ar: "الحساب" })}>
                   <Icon name="user" size={21} />
                 </a>
               ) : null}
-              <a class="noor-icon-btn noor-cart-btn" href={data.routes.cart} {...openCart()} aria-label={t(context, { en: "Cart", bn: "কার্ট" })}>
+              <a class="noor-icon-btn noor-cart-btn" href={data.routes.cart} {...openCart()} aria-label={t(context, { en: "Cart", bn: "কার্ট", ar: "السلة" })}>
                 <Icon name="bag" size={21} />
                 <CartCount class="noor-cart-count" />
               </a>
@@ -314,21 +314,21 @@ export function Header({ data, settings, context }: HeaderProps<HeaderSettings>)
         </header>
       </Island>
       <div id="noor-drawer" popover="auto" role="dialog" aria-modal="true" class={cx("noor-drawer", data.phoneNavigation?.menu === "drill" && "is-drill")}
-        aria-label={t(context, { en: "Menu", bn: "মেনু" })} {...menuDrawer()}>
+        aria-label={t(context, { en: "Menu", bn: "মেনু", ar: "القائمة" })} {...menuDrawer()}>
         <div class="noor-drawer-top">
           <span class="noor-drawer-title">{data.store.name}</span>
-          <button type="button" class="noor-icon-btn" popovertarget="noor-drawer" popovertargetaction="hide" aria-label={t(context, { en: "Close menu", bn: "মেনু বন্ধ করুন" })}>
+          <button type="button" class="noor-icon-btn" popovertarget="noor-drawer" popovertargetaction="hide" aria-label={t(context, { en: "Close menu", bn: "মেনু বন্ধ করুন", ar: "إغلاق القائمة" })}>
             <Icon name="close" size={22} />
           </button>
         </div>
         {drawerSearch ? (
           <a class="noor-field is-search is-opener" href={data.routes.search} aria-haspopup="dialog" {...searchOpener()}>
-            <Icon name="search" size={18} /><span>{t(context, { en: "Search products", bn: "পণ্য খুঁজুন" })}</span>
+            <Icon name="search" size={18} /><span>{t(context, { en: "Search products", bn: "পণ্য খুঁজুন", ar: "البحث في المنتجات" })}</span>
           </a>
         ) : null}
-        <nav class="noor-drawer-nav" aria-label={t(context, { en: "Main", bn: "প্রধান" })}><DrawerMenu items={data.menu} context={context} current={current} /></nav>
+        <nav class="noor-drawer-nav" aria-label={t(context, { en: "Main", bn: "প্রধান", ar: "الرئيسية" })}><DrawerMenu items={data.menu} context={context} current={current} /></nav>
         <div class="noor-drawer-foot">
-          <a href={data.routes.account} {...accountLink()}><Icon name="user" size={18} />{t(context, { en: "My account", bn: "আমার অ্যাকাউন্ট" })}</a>
+          <a href={data.routes.account} {...accountLink()}><Icon name="user" size={18} />{t(context, { en: "My account", bn: "আমার অ্যাকাউন্ট", ar: "حسابي" })}</a>
         </div>
       </div>
     </div>

@@ -325,7 +325,7 @@ async function getActiveCheckoutLanguage(db: Database, presence: string | null =
 
 /** The built-in copies (`CHECKOUT_LANGUAGE_PRESETS`). */
 function hasBuiltInCheckoutCopy(locale: string): boolean {
-  return locale === "en" || locale === "bn";
+  return locale === "en" || locale === "bn" || locale === "ar";
 }
 
 publicApp.openapi(publicGetActiveRoute, async (c) =>

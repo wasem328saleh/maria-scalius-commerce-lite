@@ -22,6 +22,12 @@ const BN: CartPaymentCopy = {
   noPaymentMethods: "কোনো পেমেন্ট পদ্ধতিতে এই অর্ডারটি নেওয়া যাচ্ছে না। পণ্য বা ডেলিভারি ঠিকানা বদলান।",
 };
 
+const AR: CartPaymentCopy = {
+  codCountry: (country) => `الدفع عند الاستلام غير متاح في ${country}. اختر عنوان توصيل آخر.`,
+  noPaymentMethods: "لا توجد طريقة دفع تقبل هذا الطلب. غيّر الأصناف أو عنوان التوصيل.",
+};
+
 export function cartPaymentCopy(language: string = pageLanguage()): CartPaymentCopy {
-  return storefrontLanguage(language) === "bn" ? BN : EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? AR : lang === "bn" ? BN : EN;
 }

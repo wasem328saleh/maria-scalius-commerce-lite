@@ -9,14 +9,16 @@ export interface ThemePreviewBarCopy {
   exit: string;
 }
 
-const COPY: Record<"en" | "bn", ThemePreviewBarCopy> = {
+const COPY: Record<"en" | "bn" | "ar", ThemePreviewBarCopy> = {
   en: { label: "Previewing unpublished theme", exit: "Exit preview" },
   bn: { label: "অপ্রকাশিত থিমের প্রিভিউ দেখছেন", exit: "প্রিভিউ বন্ধ করুন" },
+  ar: { label: "تعاين ثيمًا غير منشور", exit: "الخروج من المعاينة" },
 };
 
-/** The bar's words in the store's language (Bangla for `bn…`, else English). */
+/** The bar's words in the store's language (Arabic for `ar…`, Bangla for `bn…`, else English). */
 export function themePreviewBarCopy(languageCode: unknown): ThemePreviewBarCopy {
-  return COPY[checkoutLanguageBaseCode(languageCode) === "bn" ? "bn" : "en"];
+  const base = checkoutLanguageBaseCode(languageCode);
+  return COPY[base === "ar" ? "ar" : base === "bn" ? "bn" : "en"];
 }
 
 /**

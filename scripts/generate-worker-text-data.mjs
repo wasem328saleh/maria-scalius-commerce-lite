@@ -62,7 +62,7 @@ export async function renderWorkerTextData() {
   const values = await importSource("packages/shared/src/agent-approval-values.ts");
   const metadata = createRequire(join(shared, "package.json"))("libphonenumber-js/metadata.max.json");
   return new Map([
-    [WORKER_TEXT_DATA.checkoutLanguagePresets, `${JSON.stringify({ en: presets.ENGLISH_CHECKOUT_LANGUAGE_DATA, bn: presets.BANGLA_CHECKOUT_LANGUAGE_DATA })}\n`],
+    [WORKER_TEXT_DATA.checkoutLanguagePresets, `${JSON.stringify({ en: presets.ENGLISH_CHECKOUT_LANGUAGE_DATA, bn: presets.BANGLA_CHECKOUT_LANGUAGE_DATA, ar: presets.ARABIC_CHECKOUT_LANGUAGE_DATA })}\n`],
     [WORKER_TEXT_DATA.addressMetadata, `${JSON.stringify({ source: address.ADDRESS_METADATA_SOURCE, defaults: address.ADDRESS_METADATA_DEFAULTS, metadata: address.ADDRESS_METADATA })}\n`],
     [WORKER_TEXT_DATA.libphonenumberMax, `${JSON.stringify(metadata)}\n`],
     [WORKER_TEXT_DATA.notificationDefaultCopy, `${JSON.stringify(notifications.NOTIFICATION_DEFAULT_COPY)}\n`],

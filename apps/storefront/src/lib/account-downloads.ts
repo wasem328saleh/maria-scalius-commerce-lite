@@ -141,9 +141,69 @@ const DOWNLOAD_COPY_BN: DownloadCopy = {
   sizeUnits: ["বাইট", "কেবি", "এমবি", "জিবি"],
 };
 
-/** Downloads and licence keys in the page's language (Bangla on a Bangla page). */
+const DOWNLOAD_COPY_AR: DownloadCopy = {
+  pageTitle: "التنزيلات",
+  pageIntro: "الملفات ومفاتيح الترخيص من طلباتك.",
+  signInTitle: "سجّل الدخول لرؤية تنزيلاتك",
+  signInBody: "تظهر الملفات ومفاتيح الترخيص التي اشتريتها هنا بعد تسجيل الدخول.",
+  signIn: "تسجيل الدخول",
+  unavailable: "تعذّر الوصول إلى المتجر. تحقق من اتصالك وحاول مرة أخرى.",
+  retry: "حاول مرة أخرى",
+  empty: "لا يوجد ما يُنزَّل بعد. تظهر الملفات ومفاتيح الترخيص من طلباتك هنا بعد تسليمها.",
+  order: "الطلب {number}",
+  productFallback: "المنتج",
+  deliveredOn: "سُلّم في {date}",
+  filesHeading: "الملفات",
+  keysHeading: "مفاتيح الترخيص",
+  download: "تنزيل",
+  usage: "استُخدم {count} من {limit} تنزيلات",
+  unlimited: "تنزيلات غير محدودة",
+  availableUntil: "متاح حتى {date}",
+  endedOn: "انتهى الوصول في {date}",
+  usedUp: "استُخدمت كل التنزيلات.",
+  askForMore: "اطلب من المتجر تنزيلات أكثر",
+  revoked: "أزال المتجر الوصول إلى هذا الملف.",
+  expired: "انتهى الوصول إلى هذا الملف.",
+  notAvailable: "هذا الملف غير متاح الآن.",
+  keyEndingIn: "مفتاح ترخيص ينتهي بـ {last4}",
+  showKey: "عرض المفتاح",
+  statusLimit: "استخدمت كل تنزيلات هذا الملف. اطلب من المتجر تنزيلات أكثر.",
+  statusRevoked: "أزال المتجر الوصول إلى هذا الملف.",
+  statusExpired: "انتهى الوصول إلى هذا الملف.",
+  statusSignin: "سجّل الدخول مجددًا لتنزيل هذا الملف.",
+  statusMissing: "هذا التنزيل غير متاح في هذا المتصفح. افتح الطلب من حسابك أو من الرابط في رسالة طلبك.",
+  statusUnavailable: "تعذّر بدء التنزيل. حاول مرة أخرى بعد لحظات.",
+  keyPageTitle: "مفتاح الترخيص الخاص بك",
+  keyPageIntro: "احتفظ بهذا المفتاح سرًا: أي شخص لديه يستطيع استخدام مشترياتك.",
+  keyLabel: "مفتاح الترخيص",
+  copyKey: "نسخ المفتاح",
+  copiedKey: "تم النسخ",
+  back: "رجوع",
+  keyUnavailable: "تعذّر عرض هذا المفتاح. ارجع وحاول مرة أخرى.",
+  messageHeading: "رسالة من المتجر",
+  messageHint: "بيانات تسجيل الدخول أو تعليمات لهذا الصنف.",
+  messageHasLink: "يتضمن رابطًا",
+  showMessage: "عرض الرسالة",
+  messagePageTitle: "رسالة من المتجر",
+  messagePageIntro: "احتفظ بهذا سرًا: أي شخص لديه هذه البيانات يستطيع استخدام مشترياتك.",
+  messageLink: "فتح الرابط",
+  messageLinkNote: "يفتح موقعًا آخر.",
+  copyMessage: "نسخ الرسالة",
+  messageUnavailable: "تعذّر عرض هذه الرسالة. ارجع وحاول مرة أخرى.",
+  promiseLabel: "تسليم رقمي",
+  promiseDeliveryTitle: "يُسلَّم رقميًا",
+  promiseDeliveryDetail: "يُرسل إليك بمجرد تأكيد طلبك.",
+  promiseAccessTitle: "نزّل الملفات أو اعرض مفتاحك",
+  promiseAccessDetail: "من صفحة طلبك، أو من التنزيلات في حسابك.",
+  promiseShippingTitle: "لا حاجة إلى شحن",
+  promiseShippingDetail: "لا يُرسل شيء بريديًا، لذا لا توجد رسوم توصيل.",
+  sizeUnits: ["بايت", "ك.ب", "م.ب", "غ.ب"],
+};
+
+/** Downloads and licence keys in the page's language (Arabic on an Arabic page, Bangla on a Bangla page). */
 export function downloadCopy(language: string = pageLanguage()): DownloadCopy {
-  return storefrontLanguage(language) === "bn" ? DOWNLOAD_COPY_BN : DOWNLOAD_COPY_EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? DOWNLOAD_COPY_AR : lang === "bn" ? DOWNLOAD_COPY_BN : DOWNLOAD_COPY_EN;
 }
 
 export function fillCopy(template: string, values: Record<string, string | number>): string {

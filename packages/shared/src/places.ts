@@ -4,8 +4,8 @@
  * plugin SDK read the same levels, labels and dataset shape.
  *
  * - A place has a country, a level (1 is the top) and a parent one level up.
- * - Each country names its levels once, here (English and Bangla). A country
- *   without its own names uses the generic ones.
+ * - Each country names its levels once, here (English, Bangla and Arabic). A
+ *   country without its own names uses the generic ones.
  * - Bangladesh addresses keep their City/Thana/Area adapter fields (`city`,
  *   `zone`, `area`): `deliveryHierarchyField()` maps a level to its field.
  * - A dataset (a pack's `places/` directory, such as `plugins/bangladesh/places/`) is the source of imported places:
@@ -28,24 +28,25 @@ export interface PlaceLevelName {
   readonly en: string;
   readonly enPlural: string;
   readonly bn: string;
+  readonly ar: string;
 }
 
-const level = (en: string, enPlural: string, bn: string): PlaceLevelName => Object.freeze({ en, enPlural, bn });
+const level = (en: string, enPlural: string, bn: string, ar: string): PlaceLevelName => Object.freeze({ en, enPlural, bn, ar });
 
 /** The level names of a country without its own: up to `PLACE_MAX_LEVEL` levels. */
 export const GENERIC_PLACE_LEVELS: readonly PlaceLevelName[] = Object.freeze([
-  level("Region", "Regions", "অঞ্চল"),
-  level("City", "Cities", "শহর"),
-  level("District", "Districts", "জেলা"),
-  level("Area", "Areas", "এলাকা"),
+  level("Region", "Regions", "অঞ্চল", "المنطقة"),
+  level("City", "Cities", "শহর", "المدينة"),
+  level("District", "Districts", "জেলা", "المقاطعة"),
+  level("Area", "Areas", "এলাকা", "الحي"),
 ]);
 
 /** Countries that name their own levels; the list length is the country's depth. */
 export const PLACE_LEVELS: Readonly<Record<string, readonly PlaceLevelName[]>> = Object.freeze({
   BD: Object.freeze([
-    level("City", "Cities", "শহর"),
-    level("Thana", "Thanas", "থানা"),
-    level("Area", "Areas", "এলাকা"),
+    level("City", "Cities", "শহর", "المدينة"),
+    level("Thana", "Thanas", "থানা", "الناحية"),
+    level("Area", "Areas", "এলাকা", "الحي"),
   ]),
 });
 
@@ -64,7 +65,9 @@ export function placeLevelName(
 ): string {
   const names = placeLevels(countryCode);
   const name = names[Math.min(Math.max(placeLevel, 1), names.length) - 1]!;
-  if (locale.startsWith("bn")) return name.bn;
+  const base = locale.trim().toLowerCase().split(/[-_]/, 1)[0];
+  if (base === "ar") return name.ar;
+  if (base === "bn") return name.bn;
   return options.plural ? name.enPlural : name.en;
 }
 

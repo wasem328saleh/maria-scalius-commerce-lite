@@ -5,6 +5,7 @@
 // digits (formatCount, formatMoney); these functions only place them in words.
 import { storefrontLanguage } from "./storefront-language";
 import { pageLanguage } from "./store-time-zone";
+import { ltr } from "./bidi";
 
 export interface CartDrawerCopy {
   title: string;
@@ -113,7 +114,41 @@ const BN: CartDrawerCopy = {
   continueShopping: "কেনাকাটা চালিয়ে যান",
 };
 
-const COPY = { en: EN, bn: BN } as const;
+const AR: CartDrawerCopy = {
+  title: "السلة",
+  itemCount: (count, one) => one ? `منتج واحد` : `${count} منتجات`,
+  close: "إغلاق السلة",
+  describeAdded: (name, count) => `${count ? `${count} منتجات` : name} أُضيفت إلى سلتك. اعرض سلتك، تابع الدفع، أو استمر في التسوق.`,
+  describe: "راجع أصناف السلة، غيّر الكميات، أو تابع إلى الدفع.",
+  added: "أُضيف إلى سلتك",
+  addedLeft: (count) => `أُضيف ${count} (كل المتبقي)`,
+  soldOut: "نفدت الكمية: تعذّرت إضافة المزيد",
+  announceAdded: (name, items) => `أُضيف ${name} إلى سلتك. السلة تحتوي على ${items}.`,
+  announceAddedMany: (count, items) => `أُضيفت ${count} منتجات إلى سلتك. السلة تحتوي على ${items}.`,
+  announceOutcome: (name, outcome, items) => `${name}: ${outcome}. السلة تحتوي على ${items}.`,
+  empty: "السلة فارغة",
+  startShopping: "ابدأ التسوق",
+  edit: "تعديل",
+  editItem: (name) => `تعديل ${name}`,
+  removed: (name) => `أُزيل ${name}`,
+  decrease: (name) => `تقليل كمية ${name}`,
+  increase: (name) => `زيادة كمية ${name}`,
+  undo: "تراجع",
+  discount: "خصم",
+  offerFree: "مجاني",
+  offerPercent: (percent) => `خصم ${ltr(percent)}`,
+  add: "إضافة",
+  view: "عرض",
+  fixToCheckout: "أصلح الأصناف المميزة لإتمام الدفع.",
+  estimatedTotal: "الإجمالي التقديري (دون الشحن)",
+  updating: "جارٍ التحديث…",
+  subtotal: "المجموع الفرعي (دون الشحن)",
+  viewCart: "عرض السلة",
+  checkout: "إتمام الدفع",
+  continueShopping: "متابعة التسوق",
+};
+
+const COPY = { en: EN, bn: BN, ar: AR } as const;
 
 /** The drawer's words in the page's language (Bangla on a Bangla page). */
 export function cartDrawerCopy(language: string = pageLanguage()): CartDrawerCopy {

@@ -9,6 +9,7 @@
 // number, a list cursor and one short status flag from STATUS_FLAGS.
 
 import { formatCount, formatStoreDateTime, pageLanguage, storeTimeZone } from "./store-time-zone";
+import { ltr } from "./bidi";
 import { storefrontLanguage } from "./storefront-language";
 import { pageWait, readRetryAt, RETRY_AT_PARAM, setRetryAt } from "./rate-limit-wait";
 import { checkoutText, pageOrderNumber } from "./checkout-text";
@@ -247,9 +248,108 @@ const CONVERSATION_COPY_BN: ConversationCopy = {
   statusTopic: "স্টোরের দেওয়া ধরনগুলোর একটি বেছে নিন, অথবা কোনোটিই না।",
 };
 
-/** The conversations' words in the page's language (Bangla on a Bangla page). */
+const CONVERSATION_COPY_AR: ConversationCopy = {
+  inboxTitle: "الوارد",
+  inboxEmpty: "لا توجد رسائل بعد. ابدأ الأسئلة عن أي طلب من صفحة الطلب.",
+  signInTitle: "سجّل الدخول لرؤية رسائلك",
+  signInBody: "تظهر محادثاتك مع المتجر هنا بعد تسجيل الدخول.",
+  signIn: "تسجيل الدخول",
+  unavailable: "تعذّر الوصول إلى المتجر. تحقق من اتصالك وحاول مرة أخرى.",
+  retry: "حاول مرة أخرى",
+  notFound: "هذه المحادثة غير متاحة.",
+  backToInbox: "الوارد",
+  olderConversations: "محادثات أقدم",
+  earlierMessages: "عرض الرسائل السابقة",
+  latestMessages: "عرض أحدث الرسائل",
+  newDivider: "جديد",
+  you: "أنت",
+  store: "المتجر",
+  messageLabel: "الرسالة",
+  subjectLabel: "الموضوع",
+  send: "إرسال",
+  sending: "جارٍ الإرسال…",
+  attachLabel: "إضافة صور (اختياري)",
+  attachHint: "حتى 3 صور: JPEG أو PNG أو WebP، بحد أقصى 5 ميغابايت لكل صورة.",
+  removeImage: "إزالة الصورة {n}",
+  startTitle: "راسل المتجر",
+  startIntro: "اسأل عن المنتجات أو التوصيل أو أي شيء آخر. سنرد عليك هنا.",
+  startSubmit: "إرسال الرسالة",
+  startNeedsVerification: "لمراسلة المتجر، تحقق من رقم هاتفك أو بريدك الإلكتروني في صفحة حسابك أولًا.",
+  startNeedsVerificationLink: "الذهاب إلى حسابك",
+  topicLabel: "الموضوع (اختياري)",
+  topicNone: "اختر موضوعًا",
+  closeConversation: "إغلاق المحادثة",
+  orderPanelTitle: "أسئلة عن هذا الطلب؟",
+  orderPanelIntro: "راسلنا وسنرد عليك هنا.",
+  orderPanelOpenInbox: "افتح في الوارد",
+  orderPanelTruncated: "تُعرض أحدث الرسائل.",
+  closedNote: "هذه المحادثة مغلقة. إرسال رسالة يعيد فتحها.",
+  imageFromStore: "صورة من المتجر",
+  imageFromYou: "صورة أرسلتها",
+  viewOrder: "عرض الطلب",
+  imageUnavailable: "الصورة غير متاحة",
+  noLongerAvailable: "لم تعد متاحة",
+  soldOut: "نفدت الكمية",
+  viewProduct: "عرض المنتج",
+  showMore: "عرض المزيد",
+  showLess: "عرض أقل",
+  orderTitle: "الطلب {number}",
+  yourOrder: "طلبك",
+  messageToStore: "رسالة إلى المتجر",
+  statusOpen: "بانتظار رد المتجر",
+  statusPending: "رد المتجر",
+  statusClosed: "مغلقة",
+  requestCancel: "طلب إلغاء",
+  requestReturn: "طلب إرجاع",
+  requestRefund: "طلب استرداد",
+  request: "طلب",
+  requestSubmitted: "أُرسل {type}",
+  requestStatus: "حالة {type}: {status}",
+  requestUpdated: "حُدّث {type}",
+  requestStates: {
+    submitted: "مُرسل", under_review: "قيد المراجعة", approved: "موافق عليه", rejected: "مرفوض",
+    withdrawn: "مسحوب", completed: "مكتمل",
+  },
+  conversationUpdated: "حُدّثت المحادثة",
+  unreadNew: "{count} جديد",
+  notInInbox: "هذه المحادثة ليست في الوارد.",
+  noMessages: "لا توجد رسائل بعد",
+  conversationsLabel: "المحادثات",
+  messagesLabel: "الرسائل",
+  historyLabel: "سجل المحادثة",
+  reply: "رد",
+  writeReply: "اكتب ردًا",
+  writeMessage: "اكتب رسالتك",
+  markRead: "تعليم الرسائل كمقروءة",
+  newMessages: "رسائل جديدة",
+  reloadConversation: "إعادة تحميل المحادثة",
+  newFromStore: "{count} من المتجر",
+  newMessageCount: { one: "{count} رسالة جديدة", other: "{count} رسائل جديدة" },
+  accountChangedSend: "تغيّر حسابك. أعد التحميل قبل إرسال رسالة.",
+  accountChangedRead: "تغيّر حسابك. أعد التحميل لرؤية رسائلك.",
+  changedReload: "تغيّرت هذه المحادثة. أعد التحميل للمتابعة.",
+  signInToReceive: "سجّل الدخول مجددًا لاستقبال الرسائل.",
+  noLongerHere: "هذه المحادثة لم تعد متاحة هنا.",
+  moreAvailable: "تتوفر رسائل أكثر. أعد التحميل لرؤية الأحدث.",
+  earlierLoaded: "حُمّلت الرسائل السابقة.",
+  earlierFailed: "تعذّر تحميل الرسائل السابقة. حاول مرة أخرى.",
+  statusSent: "أُرسلت الرسالة.",
+  statusStarted: "أُرسلت الرسالة. سنرد عليك هنا.",
+  statusInvalid: "اكتب رسالة حتى 5,000 حرف ثم أرسلها مجددًا.",
+  statusImage: "تعذّر إرفاق تلك الصور. استخدم حتى 3 صور JPEG أو PNG أو WebP بحجم 5 ميغابايت أو أقل.",
+  statusRate: "ترسل بسرعة كبيرة. يُرجى الانتظار لحظة والمحاولة مجددًا.",
+  statusRateWait: "ترسل بسرعة كبيرة. حاول مرة أخرى خلال {time}.",
+  statusLimit: "لديك بالفعل 5 محادثات مفتوحة. رد في إحداها، أو انتظر حتى يغلق المتجر واحدة.",
+  statusSignin: "انتهت جلستك. سجّل الدخول مجددًا لإرسال الرسائل.",
+  statusMissing: "هذه المحادثة غير متاحة من هذا المتصفح.",
+  statusClosedByYou: "أُغلقت المحادثة. أرسل رسالة في أي وقت لإعادة فتحها.",
+  statusTopic: "اختر أحد مواضيع المتجر، أو بلا موضوع.",
+};
+
+/** The conversations' words in the page's language (Arabic on an Arabic page, Bangla on a Bangla page). */
 export function conversationCopy(language: string = pageLanguage()): ConversationCopy {
-  return storefrontLanguage(language) === "bn" ? CONVERSATION_COPY_BN : CONVERSATION_COPY_EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? CONVERSATION_COPY_AR : lang === "bn" ? CONVERSATION_COPY_BN : CONVERSATION_COPY_EN;
 }
 
 const fill = (template: string, values: Record<string, string>) =>
@@ -618,12 +718,12 @@ export function renderInboxItems(items: readonly BuyerConversationSummary[]): st
 
 export function unreadLabel(count: number): string {
   if (count <= 0) return "";
-  const shown = count > 99 ? `${formatCount(99)}+` : formatCount(count);
+  const shown = count > 99 ? ltr(`${formatCount(99)}+`) : formatCount(count);
   return fill(conversationCopy().unreadNew, { count: shown });
 }
 
 /** Badge text for the Inbox link: "", "3", "99+" (in the page's digits). */
 export function inboxBadgeText(unread: number): string {
   if (!Number.isFinite(unread) || unread <= 0) return "";
-  return unread > 99 ? `${formatCount(99)}+` : formatCount(Math.floor(unread));
+  return unread > 99 ? ltr(`${formatCount(99)}+`) : formatCount(Math.floor(unread));
 }

@@ -248,7 +248,7 @@ const invalid = (field: "reference" | "contact" | "code", errorId: string) => fi
                 <div class="flex justify-between gap-4"><dt class="text-muted-foreground">{deliveryLabel}</dt><dd>{status.shipping > 0 ? money(status.shipping) : copy.freeText}</dd></div>
               ) : null}
               {status.discount > 0 && (
-                <div class="flex justify-between gap-4"><dt class="text-muted-foreground">{copy.discountText}</dt><dd>−{money(status.discount)}</dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-muted-foreground">{copy.discountText}</dt><dd><bdi dir="ltr">−{money(status.discount)}</bdi></dd></div>
               )}
               {status.tax > 0 && (
                 <div class="flex justify-between gap-4"><dt class="text-muted-foreground">{copy.taxText}</dt><dd>{money(status.tax)}</dd></div>

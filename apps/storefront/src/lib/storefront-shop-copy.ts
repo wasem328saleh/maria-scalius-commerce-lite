@@ -1,8 +1,9 @@
 // The words of the listing, product page and empty cart that are not in the
-// checkout language catalogue (English and Bangla), keyed by the store's
-// language like lib/storefront-copy.ts. Both languages carry every key, so a
-// Bangla store never mixes English into these parts.
+// checkout language catalogue (English, Bangla and Arabic), keyed by the
+// store's language like lib/storefront-copy.ts. Every language carries every
+// key, so a Bangla or Arabic store never mixes English into these parts.
 import { storefrontLanguage, type StorefrontLanguage } from "./storefront-language";
+import { ltr } from "./bidi";
 
 export interface ShopCopy {
   description: {
@@ -186,6 +187,62 @@ const BN: ShopCopy = {
   },
 };
 
+const AR: ShopCopy = {
+  description: {
+    readMore: "اقرأ المزيد",
+    readLess: "عرض أقل",
+    about: (name) => `عن ${name}`,
+  },
+  product: {
+    soldOutNote: "هذا المنتج غير متوفر حاليًا.",
+    seeSimilar: "عرض منتجات مشابهة",
+    stock: { inStock: "متوفر", lowStock: "كمية محدودة" },
+    showAllPhotos: (count) => `عرض كل الصور (${count})`,
+    zoomPhoto: "تكبير الصورة",
+    zoomPhotoOf: (position, total) => `تكبير الصورة ${position} من ${total}`,
+    previousPhoto: "الصورة السابقة",
+    nextPhoto: "الصورة التالية",
+    photoOf: (position, total) => `الصورة ${position} من ${total}`,
+    contact: {
+      nav: "تواصل مع المتجر",
+      call: "اتصال",
+      callNumber: (number) => `اتصل بـ ${ltr(number)}`,
+      whatsapp: "واتساب",
+      whatsappLabel: "تواصل عبر واتساب",
+    },
+  },
+  compare: {
+    title: "مقارنة المنتجات",
+    emptyHow: "لا يوجد ما يُقارن بعد. افتح منتجًا واستخدم قسم «المقارنة مع منتجات مشابهة» لعرض المنتجات جنبًا إلى جنب.",
+    empty: "لا يوجد ما يُقارن بعد.",
+    continueShopping: "متابعة التسوق",
+    description: "قارن المنتجات جنبًا إلى جنب: الأسعار والمواصفات.",
+    region: "مقارنة المنتجات",
+    caption: (names) => `مواصفات ${names}`,
+    remove: "إزالة",
+    other: "أخرى",
+    differs: "(مختلف)",
+    notListed: "غير مذكور",
+    noSpecs: "لا توجد مواصفات مذكورة لهذه المنتجات بعد.",
+    tray: (count) => `مقارنة (${count})`,
+    add: "أضف للمقارنة",
+    added: "أُضيف للمقارنة",
+  },
+  cart: {
+    popularNow: "رائج الآن",
+    shopByCategory: "تسوّق حسب الفئة",
+    clearCart: "إفراغ السلة",
+    showSummary: "عرض ملخص الطلب",
+    hideSummary: "إخفاء ملخص الطلب",
+  },
+  orderForm: {
+    unavailable: "لا يمكن طلب هذا المنتج من هذه الصفحة الآن. صفحته تحتوي على كل الخيارات والتفاصيل.",
+    productUnavailable: "هذا المنتج غير متاح الآن.",
+    viewProduct: "عرض المنتج والخيارات",
+  },
+};
+
 export function shopCopy(language: StorefrontLanguage | string | null | undefined): ShopCopy {
-  return (language === "bn" || storefrontLanguage(language) === "bn") ? BN : EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? AR : lang === "bn" ? BN : EN;
 }

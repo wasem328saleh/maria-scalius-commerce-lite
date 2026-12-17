@@ -36,6 +36,9 @@ export async function readCheckoutRecovery(token: string | undefined): Promise<R
 
 /** The page's words: English and Bangla. */
 export function cartRecoveryCopy(language: string) {
+  if (/^ar\b/i.test(language) || language.toLowerCase().startsWith("ar-") || language.toLowerCase().startsWith("ar_")) {
+    return { title: "جارٍ استعادة سلتك", restoring: "جارٍ إعادة أصنافك إلى سلتك…", expiredTitle: "انتهت صلاحية هذا الرابط", expired: "لم يعد هذا الرابط صالحًا. ابحث عن الأصناف مرة أخرى في المتجر.", failed: "تعذّرت إضافة أصنافك. حاول مرة أخرى.", noScript: "فعّل JavaScript لاستعادة سلتك.", shop: "متابعة التسوق" };
+  }
   return language === "bn"
     ? { title: "আপনার কার্ট ফিরিয়ে আনা হচ্ছে", restoring: "আপনার কার্টের পণ্যগুলো আবার যোগ করা হচ্ছে…", expiredTitle: "লিংকটির মেয়াদ শেষ", expired: "এই লিংকটি আর কাজ করে না। পণ্যগুলো আবার খুঁজে নিন।", failed: "কার্টে যোগ করা যায়নি। আবার চেষ্টা করুন।", noScript: "কার্ট ফিরিয়ে আনতে জাভাস্ক্রিপ্ট চালু করুন।", shop: "কেনাকাটা চালিয়ে যান" }
     : { title: "Bringing back your cart", restoring: "Putting your items back in your cart…", expiredTitle: "This link has expired", expired: "This link no longer works. Find the items again in the store.", failed: "Your items could not be added. Please try again.", noScript: "Turn on JavaScript to bring back your cart.", shop: "Continue shopping" };

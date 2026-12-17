@@ -68,7 +68,28 @@ const BN: ConsentCopy = {
   privacyChoices: "আপনার গোপনীয়তার পছন্দ",
 };
 
-const COPY: Record<StorefrontLanguage, ConsentCopy> = { en: EN, bn: BN };
+const AR: ConsentCopy = {
+  region: "خيارات ملفات تعريف الارتباط والخصوصية",
+  optInText: "نستخدم ملفات تعريف الارتباط لقياس الزيارات، وبإذنك لعرض إعلانات مناسبة لك. اختر ما تسمح به.",
+  noticeText: "نستخدم ملفات تعريف الارتباط لقياس الزيارات وعرض إعلانات مناسبة لك. يمكنك تغيير ذلك في أي وقت.",
+  accept: "قبول الكل",
+  reject: "رفض الكل",
+  ok: "السماح للكل",
+  manage: "اختر",
+  choices: "ما تسمح به",
+  necessary: "ضرورية",
+  necessaryHint: "السلة والدفع وتسجيل الدخول. مفعّلة دائمًا.",
+  analytics: "التحليلات",
+  analyticsHint: "تحسب الزيارات والمبيعات لنحسّن المتجر.",
+  marketing: "الإعلانات",
+  marketingHint: "تتيح لشركاء الإعلان مثل Meta وGoogle وTikTok قياس الإعلانات وتخصيصها.",
+  saleOfData: "مشاركة البيانات مع شركاء الإعلان",
+  saleOfDataHint: "تسمح بمشاركة تعتبرها بعض القوانين بيعًا للبيانات الشخصية.",
+  save: "حفظ الخيارات",
+  privacyChoices: "خيارات خصوصيتك",
+};
+
+const COPY: Record<StorefrontLanguage, ConsentCopy> = { en: EN, bn: BN, ar: AR };
 
 export function consentCopy(language: StorefrontLanguage): ConsentCopy {
   return COPY[language];
