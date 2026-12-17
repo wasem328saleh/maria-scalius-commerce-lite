@@ -102,7 +102,7 @@ export function Slideshow({ settings, context, instanceId }: SectionProps<Slides
   const height = choice(settings.height, ["s", "m", "l", "screen"] as const, "l");
   const scrim = choice(settings.scrim, ["none", "soft", "strong"] as const, "soft");
   return (
-    <Section name="slideshow" space="none" bleed label={t(context, { en: "Featured", bn: "বিশেষ" })}>
+    <Section name="slideshow" space="none" bleed label={t(context, { en: "Featured", bn: "বিশেষ", ar: "مميز" })}>
       <Island name="slideshow" hydrate="visible" props={{ autoplay: settings.autoplay, interval: settings.interval }} class="noor-slideshow-island">
         <div class={cx("noor-hero is-overlay is-slides", `h-${height}`, `scrim-${scrim}`)}>
           <ul class="noor-slides" data-track tabindex="0" aria-roledescription="carousel">
@@ -131,19 +131,19 @@ export function Slideshow({ settings, context, instanceId }: SectionProps<Slides
           </ul>
           {slides.length > 1 ? (
             <div class="noor-slides-nav" data-controls hidden>
-              <button type="button" class="noor-round is-glass" data-prev aria-label={t(context, { en: "Previous slide", bn: "আগের স্লাইড" })}><Icon name="back" size={18} /></button>
+              <button type="button" class="noor-round is-glass" data-prev aria-label={t(context, { en: "Previous slide", bn: "আগের স্লাইড", ar: "الشريحة السابقة" })}><Icon name="back" size={18} /></button>
               <ol class="noor-dots">
                 {slides.map((_, index) => (
                   <li><button type="button" data-dot={String(index)} aria-current={index === 0 ? "true" : "false"}
-                    aria-label={t(context, { en: `Slide ${index + 1}`, bn: `স্লাইড ${digits(context, index + 1)}` })} /></li>
+                    aria-label={t(context, { en: `Slide ${index + 1}`, bn: `স্লাইড ${digits(context, index + 1)}`, ar: `الشريحة ${digits(context, index + 1)}` })} /></li>
                 ))}
               </ol>
-              <button type="button" class="noor-round is-glass" data-next aria-label={t(context, { en: "Next slide", bn: "পরের স্লাইড" })}><Icon name="arrow" size={18} /></button>
+              <button type="button" class="noor-round is-glass" data-next aria-label={t(context, { en: "Next slide", bn: "পরের স্লাইড", ar: "الشريحة التالية" })}><Icon name="arrow" size={18} /></button>
               {settings.autoplay ? (
                 <button type="button" class="noor-round is-glass" data-autoplay-toggle
-                  data-pause-label={t(context, { en: "Pause slideshow", bn: "স্লাইডশো থামান" })}
-                  data-play-label={t(context, { en: "Play slideshow", bn: "স্লাইডশো চালান" })}
-                  aria-label={t(context, { en: "Pause slideshow", bn: "স্লাইডশো থামান" })}>
+                  data-pause-label={t(context, { en: "Pause slideshow", bn: "স্লাইডশো থামান", ar: "إيقاف العرض التلقائي" })}
+                  data-play-label={t(context, { en: "Play slideshow", bn: "স্লাইডশো চালান", ar: "تشغيل العرض التلقائي" })}
+                  aria-label={t(context, { en: "Pause slideshow", bn: "স্লাইডশো থামান", ar: "إيقاف العرض التلقائي" })}>
                   <span data-pause-icon><svg class="noor-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg></span>
                   <span data-play-icon hidden><Icon name="play" size={18} /></span>
                 </button>

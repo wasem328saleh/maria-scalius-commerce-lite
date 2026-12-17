@@ -15,7 +15,7 @@ interface StockWords {
   unavailable: string;
 }
 
-const WORDS: Record<"en" | "bn", StockWords> = {
+const WORDS: Record<"en" | "bn" | "ar", StockWords> = {
   en: {
     overLimit: (available, counted) => `Only ${available} left. The subtotal counts ${counted}.`,
     soldOut: "Sold out. The subtotal leaves it out.",
@@ -25,6 +25,11 @@ const WORDS: Record<"en" | "bn", StockWords> = {
     overLimit: (available, counted) => `মাত্র ${available}টি আছে। সাবটোটালে ${counted}টি ধরা হয়েছে।`,
     soldOut: "স্টক শেষ। সাবটোটালে এটি ধরা হয়নি।",
     unavailable: "এটি আর পাওয়া যাচ্ছে না। সাবটোটালে এটি ধরা হয়নি।",
+  },
+  ar: {
+    overLimit: (available, counted) => `لم يتبقَّ سوى ${available}. المجموع الفرعي يحتسب ${counted}.`,
+    soldOut: "نفدت الكمية. المجموع الفرعي لا يحتسبه.",
+    unavailable: "لم يعد متاحًا. المجموع الفرعي لا يحتسبه.",
   },
 };
 

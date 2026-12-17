@@ -122,11 +122,73 @@ const BN: ContinuationCopy = {
   javascriptRequired: "নিরাপদে এগিয়ে যেতে জাভাস্ক্রিপ্ট চালু থাকতে হবে।",
 };
 
+const AR: ContinuationCopy = {
+  pageTitle: "خطوة المتجر الآمنة",
+  unavailableTitle: "المتابعة غير متاحة",
+  eyebrow: "متجر آمن",
+  heading: "أكمل هذه الخطوة الخاصة",
+  unavailableHeading: "هذه المتابعة غير متاحة",
+  privacy: "تبقى بيانات التحقق والدفع في علامة تبويب المتجر المحمية هذه ولا تُعاد إلى الوكيل أبدًا.",
+  loading: "جارٍ تحميل الخطوة الآمنة…",
+  authorizeAccount: "فوّض حساب العميل الخاص بك",
+  verificationMethod: "طريقة التحقق",
+  phone: "الهاتف",
+  email: "البريد الإلكتروني",
+  deliveryChannel: "قناة الإرسال",
+  sms: "رسائل نصية",
+  whatsapp: "واتساب",
+  identifier: "رقم الهاتف أو البريد الإلكتروني",
+  name: "الاسم",
+  profilePhone: "هاتف لملف الحساب",
+  profileEmail: "بريد إلكتروني لملف الحساب",
+  sendCode: "إرسال رمز التحقق",
+  verificationCode: "رمز التحقق",
+  verifyAuthorize: "التحقق والتفويض",
+  paymentHeading: "إتمام الدفع",
+  paymentPrivacy: "تتعامل هذه الصفحة وبوابة الدفع المضبوطة فقط مع بيانات الدفع.",
+  continuePayment: "المتابعة إلى الدفع",
+  verifyOrder: "التحقق من صلاحية الوصول للطلب",
+  invalidReference: "مرجع المتابعة غير صالح أو غير مكتمل. ارجع إلى الوكيل وابدأ الخطوة الآمنة من جديد.",
+  returnToStore: "العودة إلى المتجر",
+  stepFailed: "تعذّرت متابعة هذه الخطوة الآمنة.",
+  invalidResponse: "أعادت الخدمة الآمنة استجابة غير صالحة. يُرجى المحاولة مرة أخرى.",
+  cardLoadFailed: "تعذّر تحميل نموذج البطاقة الآمن. يُرجى المحاولة مرة أخرى.",
+  confirmingPayment: "جارٍ تأكيد الدفع…",
+  paymentFailed: "لم يكتمل الدفع. يُرجى المحاولة مرة أخرى.",
+  paymentUnconfirmed: "لم تؤكد بوابة الدفع عملية الدفع.",
+  paymentConfirmed: "تم تأكيد الدفع. يمكنك العودة إلى الوكيل.",
+  paymentProcessing: "تم تأكيد الدفع والتسوية قيد المعالجة. يمكنك العودة إلى الوكيل.",
+  preparingPayment: "جارٍ تجهيز بوابة الدفع…",
+  paymentSetupProcessing: "إعداد الدفع قيد المعالجة بالفعل. انتظر لحظة ثم حاول مرة أخرى.",
+  incompleteSession: "أعادت بوابة الدفع جلسة غير مكتملة. يُرجى المحاولة مرة أخرى.",
+  cardUnavailable: "نموذج البطاقة الآمن غير متاح. يُرجى المحاولة مرة أخرى.",
+  confirmCardPayment: "تأكيد الدفع بالبطاقة",
+  enterCard: "أدخل بيانات بطاقتك ثم أكّد الدفع.",
+  preparePaymentFailed: "تعذّر تجهيز الدفع. يُرجى المحاولة مرة أخرى.",
+  codeSent: "إذا كان التحقق متاحًا فسيُرسَل رمز إلى جهة الاتصال المختارة.",
+  sendCodeFailed: "تعذّر إرسال التحقق. يُرجى المحاولة مرة أخرى.",
+  accountDetailsNeeded: "هذا حساب جديد. أدخل اسمك (ورقم الهاتف لتسجيل الدخول بالبريد) أعلاه، أرسل البيانات، ثم تحقق من الرمز نفسه مرة أخرى.",
+  accountAuthorized: "تم تفويض حساب العميل. يمكنك إغلاق علامة التبويب والعودة إلى الوكيل.",
+  verificationFailed: "تعذّر التحقق. اطلب رمزًا جديدًا وحاول مرة أخرى.",
+  orderVerified: "تم التحقق من صلاحية الوصول للطلب. يمكنك إغلاق علامة التبويب والعودة إلى الوكيل.",
+  confirmingResult: "جارٍ تأكيد نتيجة الدفع…",
+  complete: "اكتملت هذه الخطوة الآمنة. يمكنك إغلاق علامة التبويب والعودة إلى الوكيل.",
+  inactive: "هذه الخطوة الآمنة لم تعد نشطة. اطلب من الوكيل بدءها من جديد.",
+  unsupported: "غرض هذه الخطوة الآمنة غير مدعوم. اطلب من الوكيل بدءها من جديد.",
+  ready: "هذه الخطوة المحمية جاهزة.",
+  unavailable: "هذه الخطوة الآمنة غير متاحة. يُرجى المحاولة مرة أخرى.",
+  relayInvalid: "هذه المتابعة الآمنة غير صالحة أو منتهية الصلاحية.",
+  relayTitle: "المتابعة بأمان",
+  javascriptRequired: "يلزم تشغيل JavaScript للمتابعة بأمان.",
+};
+
 /** The middleware's existing layout read supplies the store language; the browser keeps its <html lang>. */
-export function continuationLanguage(code: unknown): "en" | "bn" {
-  return checkoutLanguageBaseCode(code) === "bn" ? "bn" : "en";
+export function continuationLanguage(code: unknown): "en" | "bn" | "ar" {
+  const base = checkoutLanguageBaseCode(code);
+  return base === "ar" ? "ar" : base === "bn" ? "bn" : "en";
 }
 
 export function continuationCopy(code: unknown): ContinuationCopy {
-  return continuationLanguage(code) === "bn" ? BN : EN;
+  const lang = continuationLanguage(code);
+  return lang === "ar" ? AR : lang === "bn" ? BN : EN;
 }

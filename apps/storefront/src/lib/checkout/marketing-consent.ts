@@ -7,6 +7,7 @@ export interface MarketingConsentCheckbox { label: string; language: "en" | "bn"
 export function marketingConsentCheckbox(config: Pick<CheckoutConfig, "marketingConsent"> | null | undefined, languageCode: unknown): MarketingConsentCheckbox | null {
   const consent = config?.marketingConsent;
   if (!consent?.enabled || consent.channels.length === 0) return null;
+  // The merchant's label is per language (en and bn in the settings): an Arabic page reads the English label.
   const language = typeof languageCode === "string" && /^bn(?:$|[-_])/i.test(languageCode.trim()) ? "bn" : "en";
   const label = consent.label[language]?.trim() || consent.label.en?.trim() || "";
   return label ? { label, language: label === consent.label[language]?.trim() ? language : "en", channels: MARKETING_CONTACT_CHANNELS.filter((channel) => consent.channels.includes(channel)) } : null;

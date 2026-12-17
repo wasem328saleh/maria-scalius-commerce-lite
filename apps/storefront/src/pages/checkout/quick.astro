@@ -8,6 +8,7 @@ import { addOnRowsOver } from "@scalius/shared/add-on-totals";
 import AddOnRow from "@/components/AddOnRow.astro";
 import { markPaymentPage } from "@/lib/analytics-csp";
 import { checkoutText } from "@/lib/checkout-text";
+import { ltr } from "@/lib/bidi";
 import { cartLinePropertyText } from "@/lib/cart/line-properties-view";
 import LongAnswer from "@/components/LongAnswer.astro";
 import { longAnswerWords } from "@/lib/long-answer";
@@ -690,7 +691,7 @@ if (pendingContextCookie) Astro.response.headers.append("Set-Cookie", pendingCon
                   {[...item.properties, ...(item.adjustments ?? [])].map((property) => (
                     <p class="break-words text-muted-foreground"><LongAnswer text={cartLinePropertyText(property, copy.customizationSurchargeText, copy, quote?.currencyCode)} words={longAnswerWords(pageLanguage())}>{cartLinePropertyText(property, copy.customizationSurchargeText, copy, quote?.currencyCode)}</LongAnswer></p>
                   ))}
-                  <p class="text-muted-foreground">{checkoutText(copy.quantityShortText, { quantity: item.quantity })} × {quoteMoney(item.unitPrice)}</p>
+                  <p class="text-muted-foreground">{checkoutText(copy.quantityShortText, { quantity: item.quantity })} × {ltr(quoteMoney(item.unitPrice))}</p>
                 </div>
                 <p class="shrink-0 font-medium tabular-nums text-foreground">{quoteMoney(item.unitPrice * item.quantity)}</p>
               </li>
@@ -701,7 +702,7 @@ if (pendingContextCookie) Astro.response.headers.append("Set-Cookie", pendingCon
                 <div class="min-w-0">
                   <p class="font-medium text-foreground">{line.name}</p>
                   {line.variantLabel && <p class="text-muted-foreground">{line.variantLabel}</p>}
-                  <p class="text-muted-foreground">{checkoutText(copy.quantityShortText, { quantity: line.quantity })}{line.price !== null && ` × ${quoteMoney(line.price)}`}</p>
+                  <p class="text-muted-foreground">{checkoutText(copy.quantityShortText, { quantity: line.quantity })}{line.price !== null && ` × ${ltr(quoteMoney(line.price))}`}</p>
                 </div>
                 {line.price !== null && <p class="shrink-0 font-medium tabular-nums text-foreground">{quoteMoney(line.price * line.quantity)}</p>}
               </li>

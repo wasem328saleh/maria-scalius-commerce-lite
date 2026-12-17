@@ -6,6 +6,7 @@
 // Counts and waits arrive already in the page's digits.
 
 import { storefrontLanguage } from "./storefront-language";
+import { ltr } from "./bidi";
 
 /** What the field checks say when a contact or a name will not do. */
 export interface SignInCheckCopy {
@@ -154,7 +155,59 @@ export const SIGN_IN_BN: SignInCopy = {
   },
 };
 
+export const SIGN_IN_AR: SignInCopy = {
+  title: { signIn: "تسجيل الدخول", createAccount: "أنشئ حسابك", signedIn: "تم تسجيل دخولك" },
+  close: "إغلاق",
+  intro: {
+    email: "أدخل بريدك الإلكتروني وسنرسل إليك رمزًا. جديد هنا؟ سننشئ حسابك.",
+    phone: "أدخل رقم جوالك وسنرسل إليك رمزًا برسالة نصية. جديد هنا؟ سننشئ حسابك.",
+  },
+  method: { group: "سجّل الدخول عبر", email: "البريد الإلكتروني", phone: "الهاتف" },
+  email: "البريد الإلكتروني",
+  phone: "رقم الهاتف",
+  optional: (label) => `${label} (اختياري)`,
+  codesUnavailable: "رموز تسجيل الدخول غير متاحة الآن. تواصل مع المتجر.",
+  phoneUnavailable: "تسجيل الدخول بالهاتف غير متاح بعد. استخدم بريدك الإلكتروني.",
+  codeSentTo: (contact) => `أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى ${ltr(contact)}.`,
+  code: "الرمز",
+  enterCode: "أدخل الرمز المكوّن من 6 أرقام.",
+  otherEmail: "استخدم بريدًا إلكترونيًا آخر",
+  otherNumber: "استخدم رقمًا آخر",
+  resend: "إرسال رمز جديد",
+  resendIn: (wait) => `إرسال رمز جديد خلال ${wait}`,
+  attemptsLeft: (error, count, one) => one ? `${error} بقيت محاولة واحدة.` : `${error} بقيت ${count} محاولات.`,
+  tryAgainIn: (error, wait) => `${error} حاول مرة أخرى خلال ${wait}.`,
+  confirmed: {
+    email: "تم تأكيد بريدك الإلكتروني. أضف بياناتك للإكمال.",
+    phone: "تم تأكيد رقمك. أضف بياناتك للإكمال.",
+  },
+  fullName: "الاسم الكامل",
+  courierPhone: "يتصل مندوب التوصيل بهذا الرقم للتوصيل.",
+  saveAddressFromOrder: (orderNumber) => `احفظ عنوان التوصيل من الطلب ${orderNumber}`,
+  saveAddressFromLastOrder: "احفظ عنوان التوصيل من طلبك الأخير",
+  viewAccount: "عرض الحساب",
+  signOut: "تسجيل الخروج",
+  submit: {
+    send: "إرسال الرمز",
+    sending: "جارٍ الإرسال…",
+    verify: "متابعة",
+    verifying: "جارٍ التحقق…",
+    create: "إنشاء حساب",
+    creating: "جارٍ إنشاء الحساب…",
+  },
+  guest: { question: "طلبت كزائر؟", trackOrder: "تتبّع طلبك" },
+  check: {
+    enterPhone: "أدخل رقم هاتفك.",
+    invalidPhone: (example) => `أدخل رقم جوال صالحًا، مثل ${ltr(example)}.`,
+    bangladeshMobile: "أدخل رقم جوال بنغلاديشي (01XXXXXXXXX).",
+    enterEmail: "أدخل بريدك الإلكتروني.",
+    invalidEmail: "أدخل بريدًا إلكترونيًا صالحًا، مثل name@example.com.",
+    enterName: "أدخل اسمك.",
+  },
+};
+
 /** The sign-in dialog needs its own words, without the chrome and search catalogues. */
 export function signInCopy(language: unknown): SignInCopy {
-  return storefrontLanguage(language) === "bn" ? SIGN_IN_BN : SIGN_IN_EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? SIGN_IN_AR : lang === "bn" ? SIGN_IN_BN : SIGN_IN_EN;
 }

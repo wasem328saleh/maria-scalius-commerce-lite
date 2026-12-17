@@ -28,6 +28,14 @@ const BN: StalePageCopy = {
   dismiss: "বন্ধ করুন",
 };
 
+const AR: StalePageCopy = {
+  updated: "تم تحديث هذه الصفحة. أعد تحميلها للمتابعة.",
+  draftKept: "تبقى بيانات الدفع التي أدخلتها محفوظة.",
+  reload: "إعادة التحميل",
+  dismiss: "إغلاق",
+};
+
 export function stalePageCopy(language: unknown): StalePageCopy {
-  return storefrontLanguage(language) === "bn" ? BN : EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? AR : lang === "bn" ? BN : EN;
 }

@@ -8,6 +8,7 @@
 import { accountCopy } from "./account-copy";
 import { formatMinorMoney } from "./currency";
 import { formatCount } from "./store-time-zone";
+import { ltr } from "./bidi";
 
 /** What the account spent in one currency: its orders and what the store holds of them (minor units). */
 export interface AccountSpend {
@@ -48,7 +49,7 @@ export interface AccountNavTab {
 
 function badgeText(count: number): string {
   if (!Number.isFinite(count) || count <= 0) return "";
-  return count > 99 ? `${formatCount(99)}+` : formatCount(Math.floor(count));
+  return count > 99 ? ltr(`${formatCount(99)}+`) : formatCount(Math.floor(count));
 }
 
 /** What the store offers: a section it offers is always in the strip. */

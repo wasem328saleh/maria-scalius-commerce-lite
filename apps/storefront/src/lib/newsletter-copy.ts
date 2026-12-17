@@ -1,4 +1,4 @@
-// The newsletter's words in the store's language (English and Bangla): the
+// The newsletter's words in the store's language (English, Bangla and Arabic): the
 // signup form (homepage section, footer, /newsletter), its consent line, the
 // result page, the e-mail confirmation and unsubscribe pages, and the
 // account's marketing preferences. The language is the active checkout
@@ -10,7 +10,7 @@ import { ACCOUNT_MARKETING_COPY, type MarketingChannel } from "@scalius/shared/c
 import { checkoutText } from "@/lib/checkout-text";
 import { pageWait } from "@/lib/rate-limit-wait";
 
-export type NewsletterLanguage = "en" | "bn";
+export type NewsletterLanguage = "en" | "bn" | "ar";
 
 /**
  * Outcomes the result page (`/newsletter?status=…`) shows. Only this enum
@@ -47,9 +47,10 @@ export function isNewsletterStatus(value: unknown): value is NewsletterStatus {
   return typeof value === "string" && (NEWSLETTER_STATUSES as readonly string[]).includes(value);
 }
 
-/** The store language the newsletter speaks: Bangla for `bn…`, else English. */
+/** The store language the newsletter speaks: Arabic for `ar…`, Bangla for `bn…`, else English. */
 export function newsletterLanguage(code: unknown): NewsletterLanguage {
-  return checkoutLanguageBaseCode(code) === "bn" ? "bn" : "en";
+  const base = checkoutLanguageBaseCode(code);
+  return base === "ar" ? "ar" : base === "bn" ? "bn" : "en";
 }
 
 export interface NewsletterStatusCopy {
@@ -247,7 +248,79 @@ const BANGLA: NewsletterCopy = {
   },
 };
 
-const COPY: Record<NewsletterLanguage, NewsletterCopy> = { en: ENGLISH, bn: BANGLA };
+const ARABIC: NewsletterCopy = {
+  heading: "احصل على الأخبار والعروض",
+  text: "المنتجات الجديدة والعروض والتخفيضات، تصلك على هاتفك أولًا.",
+  phoneLabel: "رقم الهاتف",
+  phonePlaceholder: "01XXXXXXXXX",
+  emailLabel: "البريد الإلكتروني",
+  emailOptionalLabel: "البريد الإلكتروني (اختياري)",
+  emailPlaceholder: "you@example.com",
+  whatsappLabel: "أرسل العروض أيضًا إلى هذا الرقم عبر واتساب",
+  button: "اشترك",
+  sending: "جارٍ الاشتراك…",
+  consent: ({ email }) => `احصل على الأخبار والعروض عبر ${email ? "الرسائل النصية والبريد الإلكتروني" : "الرسائل النصية"}. يمكنك إلغاء الاشتراك في أي وقت.`,
+  status: {
+    subscribed: {
+      title: "تم اشتراكك",
+      text: "تم الاشتراك في القنوات المختارة. يمكنك إلغاء الاشتراك في أي وقت.",
+    },
+    pending: {
+      title: "تحقق من بريدك الإلكتروني",
+      text: "أكّد بريدك الإلكتروني عبر الرابط الذي أرسلناه. القنوات الأخرى المختارة مشتركة.",
+    },
+    invalid: {
+      title: "تحقق من بياناتك",
+      text: "اختر قناة واحدة على الأقل وأدخل رقم هاتف صالحًا. العروض عبر البريد الإلكتروني تحتاج أيضًا إلى عنوان بريد إلكتروني.",
+    },
+    rate_limited: {
+      title: "محاولات كثيرة جدًا",
+      text: "يُرجى الانتظار قبل المحاولة مرة أخرى.",
+    },
+    error: {
+      title: "حدث خطأ ما",
+      text: "تعذّر حفظ ذلك. حاول مرة أخرى.",
+    },
+    confirmed: {
+      title: "تم تأكيد بريدك الإلكتروني",
+      text: "ستصلك الأخبار والعروض عبر البريد الإلكتروني. يمكنك إلغاء الاشتراك في أي وقت.",
+    },
+    unsubscribed: {
+      title: "تم إلغاء اشتراكك",
+      text: "لن تصلك هذه الرسائل بعد الآن. تصل إليك تحديثات الطلب والتوصيل كما هي.",
+    },
+    link_invalid: {
+      title: "هذا الرابط لم يعد يعمل",
+      text: "قد تكون صلاحيته انتهت أو استُخدم من قبل.",
+    },
+  },
+  rateLimitedWait: "يُرجى المحاولة مرة أخرى خلال {time}.",
+  pageTitle: "النشرة البريدية",
+  continueShopping: "متابعة التسوق",
+  channelName: { email: "البريد الإلكتروني", sms: "الرسائل النصية", whatsapp: "واتساب", push: "إشعارات المتصفح" },
+  confirmTitle: "تأكيد اشتراكك",
+  confirmText: "انقر الزر لتصلك الأخبار والعروض عبر البريد الإلكتروني.",
+  confirmButton: "تأكيد الاشتراك",
+  unsubscribeTitle: "إلغاء الاشتراك",
+  unsubscribeQuestion: ({ channel, contact }) => `إيقاف رسائل ${channel} إلى ${contact}؟`,
+  unsubscribeAlready: ({ channel, contact }) => `${contact} لا يتلقى رسائل ${channel} منا.`,
+  unsubscribeButton: "إلغاء الاشتراك",
+  unsubscribeNote: "لا تتأثر تحديثات الطلب والتوصيل.",
+  oneClickDone: "تم إلغاء اشتراكك.",
+  oneClickInvalid: "رابط إلغاء الاشتراك هذا غير صالح.",
+  account: {
+    ...ACCOUNT_MARKETING_COPY.ar,
+    pending: "بانتظار تأكيدك عبر البريد الإلكتروني.",
+    needsEmail: "أضف بريدًا إلكترونيًا إلى حسابك لتصلك العروض عبر البريد.",
+    needsPhone: "أضف رقم هاتف إلى حسابك أولًا.",
+    save: "حفظ التفضيلات",
+    saved: "تم حفظ التفضيلات.",
+    confirmRequested: "تم حفظ التفضيلات. تحقق من بريدك وانقر الرابط للتأكيد.",
+    failed: "تعذّر حفظ تفضيلاتك. حاول مرة أخرى.",
+  },
+};
+
+const COPY: Record<NewsletterLanguage, NewsletterCopy> = { en: ENGLISH, bn: BANGLA, ar: ARABIC };
 
 export function newsletterCopy(language: NewsletterLanguage): NewsletterCopy {
   return COPY[language];

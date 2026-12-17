@@ -1,4 +1,5 @@
 import { storefrontLanguage } from "./storefront-language";
+import { ltr } from "./bidi";
 
 export interface PriceCopy {
   /** Visually hidden before a discounted price. */
@@ -27,8 +28,16 @@ const BN: PriceCopy = {
   from: (amount) => `${amount} থেকে`,
   save: (amount) => `${amount} সাশ্রয়`,
 };
+const AR: PriceCopy = {
+  sale: "سعر العرض",
+  regular: "السعر العادي",
+  price: "السعر",
+  from: (amount) => `ابتداءً من ${ltr(amount)}`,
+  save: (amount) => `وفّر ${ltr(amount)}`,
+};
 
 /** Price words without downloading unrelated storefront catalogues. */
 export function priceCopy(language: unknown): PriceCopy {
-  return storefrontLanguage(language) === "bn" ? BN : EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? AR : lang === "bn" ? BN : EN;
 }

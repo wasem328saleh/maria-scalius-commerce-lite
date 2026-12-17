@@ -13,13 +13,14 @@ export interface SignInApp {
   name: string;
 }
 
-export type SignInLanguage = "en" | "bn";
+export type SignInLanguage = "en" | "bn" | "ar";
 
 /** The id's characters are all valid in a URL path segment as they are. */
 const APP_PROVIDER_ID = /^[a-z0-9][a-z0-9.-]*:[a-z][a-z0-9_-]*$/;
 
 export function signInLanguage(code: unknown): SignInLanguage {
-  return checkoutLanguageBaseCode(code) === "bn" ? "bn" : "en";
+  const base = checkoutLanguageBaseCode(code);
+  return base === "ar" ? "ar" : base === "bn" ? "bn" : "en";
 }
 
 /** The sign-in apps a layout (or a page global) names; anything malformed is dropped. */
@@ -49,7 +50,7 @@ export function signInAppHref(app: SignInApp, options: { returnTo?: string; loca
 }
 
 export function continueWithLabel(name: string, language: SignInLanguage): string {
-  return language === "bn" ? `${name} দিয়ে চালিয়ে যান` : `Continue with ${name}`;
+  return language === "ar" ? `المتابعة عبر ${name}` : language === "bn" ? `${name} দিয়ে চালিয়ে যান` : `Continue with ${name}`;
 }
 
 const ERROR_COPY: Record<SignInLanguage, Record<"identity" | "needs_details", string>> = {
@@ -60,6 +61,10 @@ const ERROR_COPY: Record<SignInLanguage, Record<"identity" | "needs_details", st
   bn: {
     identity: "ওই অ্যাকাউন্ট দিয়ে সাইন ইন করা যায়নি। আবার চেষ্টা করুন, অথবা কোড দিয়ে সাইন ইন করুন।",
     needs_details: "আপনার অ্যাকাউন্ট তৈরি করতে আরও কিছু তথ্য দরকার। ইমেইল বা ফোন দিয়ে সাইন ইন করে শেষ করুন।",
+  },
+  ar: {
+    identity: "تعذّر تسجيل الدخول عبر هذا الحساب. حاول مرة أخرى، أو سجّل الدخول برمز.",
+    needs_details: "نحتاج إلى بعض التفاصيل الإضافية لإنشاء حسابك. سجّل الدخول ببريدك الإلكتروني أو هاتفك لإكمال ذلك.",
   },
 };
 

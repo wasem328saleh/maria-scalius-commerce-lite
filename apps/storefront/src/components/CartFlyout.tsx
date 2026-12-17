@@ -37,6 +37,7 @@ import type { CartValidationIssue, CartValidationResult } from "@/lib/api/orders
 import type { CartRuleErrorGroups } from "@/lib/cart/rule-errors";
 import { cartItemVariantLabel } from "@/lib/cart/item-options";
 import { formatDiscountLineLabel } from "@scalius/shared/checkout-language-format";
+import { ltr } from "@/lib/bidi";
 import { currentPresence, pagePath } from "@/lib/presence-url";
 import { readBuyerAttributes } from "@/lib/buyer-ui/state";
 import { browserBuyerUiLocaleHeaders } from "@/lib/buyer-ui/browser-locale";
@@ -1003,7 +1004,7 @@ export default function CartFlyout({ onReady }: Props) {
           {discounts?.discounts.map((line, position) => ({ line, key: discountLineKey(line, position) })).filter(({ line }) => line.amount > 0).map(({ line, key }) => (
             <div key={key} className="flex justify-between gap-3 text-primary" data-discount-line={key} data-summary-row="discount">
               <span className="min-w-0">{formatDiscountLineLabel(copy.discount, line)}</span>
-              <span className="shrink-0 tabular-nums" aria-busy={discountsPending || undefined}>{discountsPending ? copy.updating : `-${formatMoney(line.amount)}`}</span>
+              <span className="shrink-0 tabular-nums" aria-busy={discountsPending || undefined}>{discountsPending ? copy.updating : ltr(`-${formatMoney(line.amount)}`)}</span>
             </div>
           ))}
         </div>

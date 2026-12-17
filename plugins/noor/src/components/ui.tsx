@@ -86,7 +86,7 @@ export function digits(context: Context, value: string | number): string {
 }
 
 /** What a section waiting on a merchant's choice (its product) shows: a note in the theme editor, nothing to buyers. */
-export function Empty({ context, words }: { context: Context; words: { en: string; bn: string } }) {
+export function Empty({ context, words }: { context: Context; words: { en: string; bn: string; ar?: string } }) {
   return context.preview ? <Section name="landing-empty" space="s"><p class="noor-empty">{t(context, words)}</p></Section> : null;
 }
 
@@ -160,7 +160,7 @@ export function ratingValue(context: Context, average: number): string {
 
 /** "1 review", "12 reviews", "১২টি রিভিউ". */
 export function reviewCount(context: Context, count: number): string {
-  return plural(context, count, { en: { one: "# review", other: "# reviews" }, bn: { other: "#টি রিভিউ" } });
+  return plural(context, count, { en: { one: "# review", other: "# reviews" }, bn: { other: "#টি রিভিউ" }, ar: { zero: "# مراجعة", one: "# مراجعة", two: "# مراجعتان", few: "# مراجعات", many: "# مراجعة", other: "# مراجعة" } });
 }
 
 /** A sale badge's percentage ("20%", "২০%"). */
@@ -177,8 +177,8 @@ export function ratingLabel(context: Context, average: number, count?: number): 
   const value = ratingValue(context, average);
   const five = formatNumber(context, 5);
   return count === undefined
-    ? t(context, { en: `Rated ${value} out of ${five}`, bn: `${five}-এর মধ্যে ${value}` })
-    : t(context, { en: `Rated ${value} out of ${five} from ${reviewCount(context, count)}`, bn: `${reviewCount(context, count)}তে ${five}-এর মধ্যে ${value}` });
+    ? t(context, { en: `Rated ${value} out of ${five}`, bn: `${five}-এর মধ্যে ${value}`, ar: `التقييم ${value} من ${five}` })
+    : t(context, { en: `Rated ${value} out of ${five} from ${reviewCount(context, count)}`, bn: `${reviewCount(context, count)}তে ${five}-এর মধ্যে ${value}`, ar: `التقييم ${value} من ${five} من ${reviewCount(context, count)}` });
 }
 
 export interface CardOptions {
@@ -206,10 +206,10 @@ export interface CardOptions {
  */
 /** What a card's action says: it adds, or it opens the page to choose options, or just opens the page. */
 export function cardActionWords(product: Pick<StorefrontProductCard, "quickAdd" | "needsOptions">, context: Context): string {
-  if (product.quickAdd) return t(context, { en: "Add to cart", bn: "কার্টে যোগ করুন" });
+  if (product.quickAdd) return t(context, { en: "Add to cart", bn: "কার্টে যোগ করুন", ar: "أضف إلى السلة" });
   return product.needsOptions
-    ? t(context, { en: "Choose options", bn: "অপশন বাছুন" })
-    : t(context, { en: "View product", bn: "পণ্যটি দেখুন" });
+    ? t(context, { en: "Choose options", bn: "অপশন বাছুন", ar: "اختر الخيارات" })
+    : t(context, { en: "View product", bn: "পণ্যটি দেখুন", ar: "عرض المنتج" });
 }
 
 export function ProductCard({ product, context, options = {} }: { product: StorefrontProductCard; context: Context; options?: CardOptions }) {
@@ -220,10 +220,10 @@ export function ProductCard({ product, context, options = {} }: { product: Store
   const addWords = cardActionWords(product, context);
   // A product the card can't add (options, a gift card, a digital item) names its page as the next step.
   const addLabel = product.quickAdd
-    ? t(context, { en: `Add ${product.title} to cart`, bn: `${product.title} কার্টে যোগ করুন` })
+    ? t(context, { en: `Add ${product.title} to cart`, bn: `${product.title} কার্টে যোগ করুন`, ar: `أضف ${product.title} إلى السلة` })
     : product.needsOptions
-      ? t(context, { en: `Choose options for ${product.title}`, bn: `${product.title}: অপশন বাছুন` })
-      : t(context, { en: `View ${product.title}`, bn: `${product.title} দেখুন` });
+      ? t(context, { en: `Choose options for ${product.title}`, bn: `${product.title}: অপশন বাছুন`, ar: `اختر خيارات ${product.title}` })
+      : t(context, { en: `View ${product.title}`, bn: `${product.title} দেখুন`, ar: `عرض ${product.title}` });
   const canAdd = !product.soldOut && action !== "none";
   return (
     <article class={cx("noor-card", `ratio-${ratio}`, options.align === "center" && "is-center", product.soldOut && "is-sold-out", hover && "has-hover")}>
@@ -235,7 +235,7 @@ export function ProductCard({ product, context, options = {} }: { product: Store
           {hover ? <Image image={product.hoverImage} sizes={sizes} alt="" class="noor-card-img is-alt" /> : null}
         </a>
         {product.soldOut
-          ? <span class="noor-badge is-muted">{t(context, { en: "Sold out", bn: "স্টক শেষ" })}</span>
+          ? <span class="noor-badge is-muted">{t(context, { en: "Sold out", bn: "স্টক শেষ", ar: "نفدت الكمية" })}</span>
           : product.percentOff ? saleBadge(context, product.percentOff) : null}
         {options.slots ? <div class="noor-card-apps"><Slot name="product_card.badges" /></div> : null}
         {canAdd && action === "bar" ? (
@@ -294,7 +294,7 @@ export function Products({ products, context, layout = "grid", columns = 4, card
   ));
   if (layout !== "row") return <ul class="noor-products is-grid" style={{ "--noor-cols": cols }}>{cards}</ul>;
   return (
-    <Rail label={label ?? t(context, { en: "Products", bn: "পণ্য" })} context={context} cols={cols}>
+    <Rail label={label ?? t(context, { en: "Products", bn: "পণ্য", ar: "المنتجات" })} context={context} cols={cols}>
       <ul class="noor-products is-row" data-track tabindex="0">{cards}</ul>
     </Rail>
   );
@@ -307,8 +307,8 @@ export function Rail({ children, label, context, cols }: { children: Renderable;
       <div class="noor-rail" role="region" aria-label={label} style={cols ? { "--noor-cols": cols } : undefined}>
         {children}
         <div class="noor-rail-nav" data-rail-nav hidden>
-          <button type="button" class="noor-round" data-prev aria-label={t(context, { en: "Previous", bn: "আগের" })}><Icon name="back" size={18} /></button>
-          <button type="button" class="noor-round" data-next aria-label={t(context, { en: "Next", bn: "পরের" })}><Icon name="arrow" size={18} /></button>
+          <button type="button" class="noor-round" data-prev aria-label={t(context, { en: "Previous", bn: "আগের", ar: "السابق" })}><Icon name="back" size={18} /></button>
+          <button type="button" class="noor-round" data-next aria-label={t(context, { en: "Next", bn: "পরের", ar: "التالي" })}><Icon name="arrow" size={18} /></button>
         </div>
       </div>
     </Island>

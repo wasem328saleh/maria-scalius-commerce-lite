@@ -63,6 +63,19 @@ const WORDS: Record<StorefrontLanguage, SampleWords> = {
     secondProduct: "আরেকটি নমুনা পণ্য",
     note: "ডেলিভারির আগে ফোন করবেন।",
   },
+  ar: {
+    notice: "طلب تجريبي: يرى المشتري طلبه الخاص.",
+    buyer: "مشترٍ تجريبي",
+    address: "منزل 1، طريق 1",
+    city: "دبي",
+    zone: "المنطقة المركزية",
+    delivery: "توصيل عادي",
+    deliveryTime: "2 إلى 3 أيام",
+    firstProduct: "منتج تجريبي",
+    firstVariant: "المقاس: M",
+    secondProduct: "منتج تجريبي آخر",
+    note: "يُرجى الاتصال قبل التوصيل.",
+  },
 };
 
 export function themePreviewSampleWords(languageCode: unknown): SampleWords {

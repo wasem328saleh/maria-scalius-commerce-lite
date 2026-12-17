@@ -40,7 +40,7 @@ function whatsappHref(value: string | null): string | null {
 function Savings({ product, context }: { product: StorefrontProductCard; context: Context }) {
   if (!product.compareAt || product.compareAt.amountMinor <= product.price.amountMinor) return null;
   const off = percent(context, product.percentOff ?? 0);
-  return <span class="noor-save">{t(context, { en: `Save ${off}`, bn: `${off} ছাড়` })}</span>;
+  return <span class="noor-save">{t(context, { en: `Save ${off}`, bn: `${off} ছাড়`, ar: `وفّر ${off}` })}</span>;
 }
 
 // ── Product hero ─────────────────────────────────────────────────────────
@@ -63,21 +63,21 @@ export interface LandingHeroSettings {
 
 export function LandingHero({ settings, context, instanceId }: SectionProps<LandingHeroSettings>) {
   const product = settings.product;
-  if (!product) return <Empty context={context} words={{ en: "Choose the product this page sells in the section's settings.", bn: "সেকশনের সেটিংসে এই পেজের প্রোডাক্টটি বাছুন।" }} />;
+  if (!product) return <Empty context={context} words={{ en: "Choose the product this page sells in the section's settings.", bn: "সেকশনের সেটিংসে এই পেজের প্রোডাক্টটি বাছুন।", ar: "اختر المنتج الذي تبيعه هذه الصفحة في إعدادات القسم." }} />;
   const photos = [...settings.photos.map((photo) => photo.image), product.image, product.hoverImage]
     .filter((image): image is StorefrontImage => image !== null)
     .filter((image, index, all) => all.findIndex((other) => other.url === image.url) === index)
     .slice(0, 8);
   const points = settings.points.flatMap((point) => (text(point.text) ? [text(point.text)!] : []));
   const end = countdownEnd(settings.ends_at, context.store.timeZone);
-  const cta = text(settings.cta_label) ?? t(context, { en: "Order now", bn: "এখনই অর্ডার করুন" });
+  const cta = text(settings.cta_label) ?? t(context, { en: "Order now", bn: "এখনই অর্ডার করুন", ar: "اطلب الآن" });
   const call = phoneHref(text(settings.phone));
   const chat = whatsappHref(text(settings.whatsapp));
   return (
     <Section name="lhero" tone={settings.tone} space="m">
       <div class={cx("noor-lhero", settings.image_side === "end" && "is-flipped")}>
         <Island name="slideshow" hydrate="visible" props={{ autoplay: false }} class="noor-lhero-gallery">
-          <ul class="noor-lhero-photos" data-track tabindex="0" aria-label={t(context, { en: "Photos", bn: "ছবি" })}>
+          <ul class="noor-lhero-photos" data-track tabindex="0" aria-label={t(context, { en: "Photos", bn: "ছবি", ar: "الصور" })}>
             {photos.map((photo, index) => (
               <li data-slide id={`noor-${instanceId}-photo-${index}`}>
                 <Image image={photo} sizes="(min-width: 900px) 46vw, 100vw" loading={index === 0 ? "eager" : "lazy"}
@@ -90,7 +90,7 @@ export function LandingHero({ settings, context, instanceId }: SectionProps<Land
             <ol class="noor-thumbs" data-controls hidden>
               {photos.map((photo, index) => (
                 <li><button type="button" data-dot={String(index)} aria-current={index === 0 ? "true" : "false"}
-                  aria-label={t(context, { en: `Photo ${index + 1}`, bn: `ছবি ${digits(context, index + 1)}` })}>
+                  aria-label={t(context, { en: `Photo ${index + 1}`, bn: `ছবি ${digits(context, index + 1)}`, ar: `الصورة ${digits(context, index + 1)}` })}>
                   <Image image={photo} sizes="72px" alt="" class="noor-cover" />
                 </button></li>
               ))}
@@ -114,12 +114,12 @@ export function LandingHero({ settings, context, instanceId }: SectionProps<Land
           {points.length > 0 ? <ul class="noor-checks is-large">{points.map((point) => <li><Icon name="check" size={18} />{point}</li>)}</ul> : null}
           {end ? (
             <div class="noor-lhero-timer">
-              <p class="noor-urgency" {...editable(context, "urgency")}>{text(settings.urgency) ?? t(context, { en: "Offer ends in", bn: "অফার শেষ হবে" })}</p>
+              <p class="noor-urgency" {...editable(context, "urgency")}>{text(settings.urgency) ?? t(context, { en: "Offer ends in", bn: "অফার শেষ হবে", ar: "ينتهي العرض خلال" })}</p>
               <Countdown end={end} context={context} size="s" />
             </div>
           ) : text(settings.urgency) ? <p class="noor-urgency" {...editable(context, "urgency")}>{settings.urgency}</p> : null}
           {product.soldOut ? (
-            <p class="noor-soldout">{t(context, { en: "Sold out for now", bn: "আপাতত স্টক শেষ" })}</p>
+            <p class="noor-soldout">{t(context, { en: "Sold out for now", bn: "আপাতত স্টক শেষ", ar: "نفدت الكمية حاليًا" })}</p>
           ) : (
             <div class="noor-lhero-actions">
               <Island name="landing-link" hydrate="idle" props={{ productId: product.id }}>
@@ -127,13 +127,13 @@ export function LandingHero({ settings, context, instanceId }: SectionProps<Land
               </Island>
               {call || chat ? (
                 <div class="noor-contact-row">
-                  {call ? <a class="noor-btn is-outline" href={call}><Icon name="phone" size={18} /><span>{t(context, { en: "Call to order", bn: "কল করে অর্ডার" })}</span></a> : null}
+                  {call ? <a class="noor-btn is-outline" href={call}><Icon name="phone" size={18} /><span>{t(context, { en: "Call to order", bn: "কল করে অর্ডার", ar: "اتصل للطلب" })}</span></a> : null}
                   {chat ? <a class="noor-btn is-outline" href={chat} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /><span>WhatsApp</span></a> : null}
                 </div>
               ) : null}
             </div>
           )}
-          <p class="noor-cod-line"><Icon name="check" size={18} />{t(context, { en: "Review your order before placing it", bn: "অর্ডার দেওয়ার আগে বিস্তারিত দেখে নিন" })}</p>
+          <p class="noor-cod-line"><Icon name="check" size={18} />{t(context, { en: "Review your order before placing it", bn: "অর্ডার দেওয়ার আগে বিস্তারিত দেখে নিন", ar: "راجع طلبك قبل تأكيده" })}</p>
         </div>
       </div>
     </Section>
@@ -214,20 +214,20 @@ export interface LandingOrderSettings {
 
 export function LandingOrder({ settings, context, instanceId }: SectionProps<LandingOrderSettings>) {
   const product = settings.product;
-  if (!product) return <Empty context={context} words={{ en: "Choose the product to order in the section's settings.", bn: "সেকশনের সেটিংসে অর্ডারের প্রোডাক্টটি বাছুন।" }} />;
+  if (!product) return <Empty context={context} words={{ en: "Choose the product to order in the section's settings.", bn: "সেকশনের সেটিংসে অর্ডারের প্রোডাক্টটি বাছুন।", ar: "اختر المنتج الذي تريد بيعه في إعدادات القسم." }} />;
   const assurances = settings.assurances.filter((item) => text(item.text));
   const call = phoneHref(text(settings.phone));
-  const barLabel = text(settings.bar_label) ?? t(context, { en: "Order now", bn: "অর্ডার করুন" });
+  const barLabel = text(settings.bar_label) ?? t(context, { en: "Order now", bn: "অর্ডার করুন", ar: "اطلب الآن" });
   const orderAnchor = `noor-order-${instanceId}`;
   return (
     <Section name="order" tone={settings.tone} space="m" id={orderAnchor}>
-      <SectionHead eyebrow={text(settings.eyebrow)} heading={text(settings.heading) ?? t(context, { en: "Place your order", bn: "অর্ডার করতে নিচের ফর্মটি পূরণ করুন" })}
+      <SectionHead eyebrow={text(settings.eyebrow)} heading={text(settings.heading) ?? t(context, { en: "Place your order", bn: "অর্ডার করতে নিচের ফর্মটি পূরণ করুন", ar: "أكمل طلبك" })}
         body={text(settings.text)} align="center" context={context} />
       {product.soldOut ? (
-        <p class="noor-soldout is-center">{t(context, { en: "Sold out for now. Please check back soon.", bn: "আপাতত স্টক শেষ। শিগগিরই আবার দেখুন।" })}</p>
+        <p class="noor-soldout is-center">{t(context, { en: "Sold out for now. Please check back soon.", bn: "আপাতত স্টক শেষ। শিগগিরই আবার দেখুন।", ar: "نفدت الكمية حاليًا. يُرجى العودة قريبًا." })}</p>
       ) : (
         <div class="noor-order" data-noor-order-product={product.id}>
-          <aside class="noor-order-summary" aria-label={t(context, { en: "Your order", bn: "আপনার অর্ডার" })}>
+          <aside class="noor-order-summary" aria-label={t(context, { en: "Your order", bn: "আপনার অর্ডার", ar: "طلبك" })}>
             <div class="noor-order-product">
               {product.image ? <Image image={product.image} sizes="96px" alt="" class="noor-order-thumb" /> : null}
               <div>
@@ -244,7 +244,7 @@ export function LandingOrder({ settings, context, instanceId }: SectionProps<Lan
             {call ? (
               <a class="noor-order-call" href={call}>
                 <Icon name="phone" size={18} />
-                <span><small>{t(context, { en: "Prefer to call?", bn: "কল করে অর্ডার করতে চান?" })}</small>{settings.phone}</span>
+                <span><small>{t(context, { en: "Prefer to call?", bn: "কল করে অর্ডার করতে চান?", ar: "هل تفضّل الاتصال؟" })}</small>{settings.phone}</span>
               </a>
             ) : null}
           </aside>

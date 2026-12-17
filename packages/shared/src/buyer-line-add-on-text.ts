@@ -18,11 +18,13 @@ export interface BuyerLineAddOnFacts {
 export const ADD_ON_AMOUNT_WORDS = {
   en: { unit: "{amount} each", bundle: "{amount} per set", total: "{amount} in all" },
   bn: { unit: "প্রতিটি {amount}", bundle: "প্রতি সেটে {amount}", total: "মোট {amount}" },
+  ar: { unit: "{amount} للقطعة", bundle: "{amount} لكل مجموعة", total: "{amount} إجمالًا" },
 } as const;
 
-/** The amount words of a language: Bangla for `bn` (`bn-BD`), else English. */
+/** The amount words of a language: Arabic for `ar`, Bangla for `bn` (`bn-BD`), else English. */
 export function addOnAmountWords(language: string | null | undefined): (typeof ADD_ON_AMOUNT_WORDS)[keyof typeof ADD_ON_AMOUNT_WORDS] {
-  return (language ?? "").toLowerCase().split(/[-_]/, 1)[0] === "bn" ? ADD_ON_AMOUNT_WORDS.bn : ADD_ON_AMOUNT_WORDS.en;
+  const base = (language ?? "").toLowerCase().split(/[-_]/, 1)[0];
+  return base === "ar" ? ADD_ON_AMOUNT_WORDS.ar : base === "bn" ? ADD_ON_AMOUNT_WORDS.bn : ADD_ON_AMOUNT_WORDS.en;
 }
 
 /** A row's add-ons as read from an API answer: well-formed entries only (a page may hold an untyped answer). */
@@ -40,9 +42,12 @@ export function readBuyerLineAddOns(value: unknown): BuyerLineAddOnFacts[] {
 export function buyerLineAddOnText(addOn: BuyerLineAddOnFacts, money: (minor: number) => string, language: string | null | undefined): string {
   if (addOn.totalMinor === 0) return addOn.title;
   const words = addOnAmountWords(language);
+  // Arabic text reads a price at its left-to-right order: the amount is one
+  // isolated run (U+2066 … U+2069), or "৳350 للقطعة" reads "350৳".
+  const isolated = (text: string) => (words === ADD_ON_AMOUNT_WORDS.ar ? `\u2066${text}\u2069` : text);
   const amount = addOn.amountMinor === null
-    ? words.total.replace("{amount}", money(addOn.totalMinor))
-    : (addOn.per === "bundle" ? words.bundle : words.unit).replace("{amount}", money(addOn.amountMinor));
+    ? words.total.replace("{amount}", isolated(money(addOn.totalMinor)))
+    : (addOn.per === "bundle" ? words.bundle : words.unit).replace("{amount}", isolated(money(addOn.amountMinor)));
   return `${addOn.title} · ${amount}`;
 }
 

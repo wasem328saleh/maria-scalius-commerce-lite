@@ -123,9 +123,50 @@ const BN: PagesCopy = {
   },
 };
 
-const COPY = { en: EN, bn: BN } as const;
+const AR: PagesCopy = {
+  notFound: {
+    title: "الصفحة غير موجودة",
+    message: "قد يكون هذا الرابط قديمًا. تابع التسوق أو ابحث عما تحتاجه.",
+    continueShopping: "متابعة التسوق",
+    searchProducts: "البحث في المنتجات",
+  },
+  unavailable: {
+    title: "الصفحة غير متاحة",
+    message: "تعذّر تحميل هذه الصفحة. حاول مرة أخرى بعد لحظات.",
+    retry: "حاول مرة أخرى",
+    home: "الذهاب إلى الرئيسية",
+  },
+  appPage: { unavailable: "تعذّر عرض هذه الصفحة الآن." },
+  blog: {
+    title: "المدونة",
+    description: "قصص وأدلة وأخبار من متجرنا.",
+    tagged: (tag) => `مقالات ${tag}`,
+    taggedDescription: (tag) => `مقالات موسومة بـ ${tag}.`,
+    feed: "موجز المدونة",
+    tags: "وسوم المقالات",
+    all: "الكل",
+    articles: "المقالات",
+    emptyTitle: "لا توجد مقالات بعد",
+    emptyText: "ستظهر المقالات المنشورة هنا.",
+    pagination: "صفحات المدونة",
+    previous: "السابق",
+    next: "التالي",
+    pageOf: (page, total) => `الصفحة ${page} من ${total}`,
+    minRead: (minutes) => `قراءة ${minutes} د`,
+  },
+  collections: {
+    title: "كل المجموعات",
+    description: (names, more) => `تسوّق ${names}${more ? " وغيرها" : ""}.`,
+    emptyDescription: "تصفح كل مجموعات المتجر.",
+    count: (count, one) => one ? "مجموعة واحدة" : `${count} مجموعات`,
+    empty: "لا توجد مجموعات بعد.",
+    browseAll: "تصفح كل المنتجات",
+  },
+};
 
-/** The pages' words in the store's language (Bangla for `bn…`, else English). */
+const COPY = { en: EN, bn: BN, ar: AR } as const;
+
+/** The pages' words in the store's language (Arabic for `ar…`, Bangla for `bn…`, else English). */
 export function pagesCopy(language: unknown): PagesCopy {
   return COPY[storefrontLanguage(language)];
 }

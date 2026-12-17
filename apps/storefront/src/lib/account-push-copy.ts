@@ -1,5 +1,5 @@
 // The "Browser notifications" control on Account → Profile, in the store's
-// language (English and Bangla), chosen like the News and offers section:
+// language (English, Bangla and Arabic), chosen like the News and offers section:
 // the layout's `storefrontCopy.languageCode` (lib/newsletter-copy).
 import type { NewsletterLanguage } from "./newsletter-copy";
 
@@ -64,6 +64,26 @@ const BN: AccountPushCopy = {
   failed: "হয়নি। আবার চেষ্টা করুন।",
 };
 
+const AR: AccountPushCopy = {
+  heading: "إشعارات المتصفح",
+  text: "استلم إشعارات الطلبات التي يرسلها هذا المتجر حتى مع إغلاق علامة التبويب. ينطبق هذا على هذا المتصفح فقط.",
+  on: "مفعّلة في هذا المتصفح",
+  off: "متوقفة في هذا المتصفح",
+  blocked: "حجبها المتصفح",
+  blockedHint: "إشعارات هذا المتجر محجوبة. اسمح بها من إعدادات الموقع في متصفحك ثم ارجع إلى هنا.",
+  unsupported: "غير مدعومة في هذا المتصفح",
+  unsupportedHint: "استخدم متصفحًا يدعم الإشعارات، مثل إصدار حديث من Chrome أو Edge أو Firefox أو Safari.",
+  homeScreen: "أضف هذا المتجر إلى شاشتك الرئيسية",
+  homeScreenHint: "على iPhone أو iPad افتح المتجر في Safari، انقر Share ← Add to Home Screen، ثم افتح الأيقونة لتفعيل الإشعارات. يتطلب iOS أو iPadOS 16.4 أو أحدث.",
+  loadFailed: "تعذّر التحقق من إعدادات الإشعارات",
+  retry: "إعادة المحاولة",
+  soundHint: "يعتمد الصوت على متصفحك وجهازك؛ بعض المتصفحات تعرض الإشعارات بصمت. إذا لم يظهر إشعار فتحقق من إعدادات الإشعارات وFocus أو Do Not Disturb على جهازك.",
+  turnOn: "تشغيل",
+  turnOff: "إيقاف",
+  working: "جارٍ العمل…",
+  failed: "لم ينجح ذلك. حاول مرة أخرى.",
+};
+
 export function accountPushCopy(language: NewsletterLanguage): AccountPushCopy {
-  return language === "bn" ? BN : EN;
+  return language === "ar" ? AR : language === "bn" ? BN : EN;
 }

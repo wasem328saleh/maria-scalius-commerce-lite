@@ -81,7 +81,28 @@ const BN: CartLineInputCopy = {
   agreeForAll: "অথবা যেসব পণ্যে এখনও বেছে নেওয়া হয়নি, সবগুলোর জন্য এতে সম্মতি দিন:",
 };
 
-const COPY = { en: EN, bn: BN } as const;
+const AR: CartLineInputCopy = {
+  notChosen: "لم يُختر",
+  inputFor: (input, line) => `${input} لـ ${line}`,
+  save: "حفظ",
+  saveFor: (input, line) => `حفظ ${input} لـ ${line}`,
+  editOnProduct: "عدّله في صفحة المنتج",
+  confirmTitle: "أكّد اختيارك",
+  agree: "أوافق",
+  goBack: "رجوع",
+  confirm: "تأكيد",
+  updated: (count) => `تم تحديث ${count} منتجات.`,
+  failed: "تعذّر تحديث المنتج. حاول مرة أخرى.",
+  confirmNeeded: "ضع علامة في المربع لأتوافق على هذا الاختيار أولًا.",
+  continue: "متابعة",
+  appliesTo: "لهذه الأصناف:",
+  decisionsHeading: "اختر لهذه الأصناف قبل الدفع",
+  chooseFirst: "اختر خيارًا لكل صنف يطلبه قبل تقديم طلبك.",
+  undecided: "اختر خيارًا لكل صنف مميز أدناه.",
+  agreeForAll: "أو وافق على هذا لكل صنف بلا اختيار بعد:",
+};
+
+const COPY = { en: EN, bn: BN, ar: AR } as const;
 
 /** The line-input words in the page's language (Bangla on a Bangla page). */
 export function cartLineInputCopy(language: string = pageLanguage()): CartLineInputCopy {

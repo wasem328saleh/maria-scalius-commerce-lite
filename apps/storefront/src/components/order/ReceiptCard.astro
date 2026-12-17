@@ -2,6 +2,7 @@
 // One of the receipt's cards (ReceiptCards.astro): the order and its totals,
 // where it goes, or what was bought.
 import { checkoutText } from "@/lib/checkout-text";
+import { ltr } from "@/lib/bidi";
 import LineExtras from "@/components/order/LineExtras.astro";
 import type { CheckoutConfig } from "@/lib/api/checkout";
 import type { CheckoutLanguageData } from "@/lib/api";
@@ -120,7 +121,7 @@ const lineBlocks = new Set(((order as { buyerUi?: Array<{ target?: unknown; line
           {receiptDiscounts.lines.map((line) => (
             <div class="flex justify-between gap-4" data-summary-row="discount">
               <span class="text-muted-foreground">{line.label}</span>
-              <span class="shrink-0 whitespace-nowrap font-medium text-foreground">−{formatReceiptAmount(line.amount)}</span>
+              <span class="shrink-0 whitespace-nowrap font-medium text-foreground"><bdi dir="ltr">−{formatReceiptAmount(line.amount)}</bdi></span>
             </div>
           ))}
           {savedMoneySummary && receiptMoney.tax > 0 && <div class="flex justify-between gap-4" data-summary-row="tax">
@@ -136,7 +137,7 @@ const lineBlocks = new Set(((order as { buyerUi?: Array<{ target?: unknown; line
       {receiptGiftCardTenders.map((tender) => (
         <div class="flex justify-between gap-4" data-receipt-gift-card>
           <span class="text-muted-foreground">{receiptGiftCardTenderLabel(tender, copy)}</span>
-          <span class="shrink-0 whitespace-nowrap font-medium text-foreground">−{formatReceiptAmount(tender.amount)}</span>
+          <span class="shrink-0 whitespace-nowrap font-medium text-foreground"><bdi dir="ltr">−{formatReceiptAmount(tender.amount)}</bdi></span>
         </div>
       ))}
       {
@@ -297,11 +298,11 @@ const lineBlocks = new Set(((order as { buyerUi?: Array<{ target?: unknown; line
                   </ul>
                 )}
                 <p class="text-sm text-muted-foreground mt-1">
-                  {checkoutText(copy.orderReceiptQuantityText, { quantity: quantityText(item.quantity) })} × {savedLine && savedLine.unitPriceMinor !== null
+                  {checkoutText(copy.orderReceiptQuantityText, { quantity: quantityText(item.quantity) })} × {ltr(savedLine && savedLine.unitPriceMinor !== null
                     ? formatReceiptMinor(savedLine.unitPriceMinor)
                     : savedLine && savedMoneySummary
                       ? formatReceiptMinor(Math.round(savedLine.grossSubtotalMinor / Math.max(1, item.quantity)))
-                      : formatReceiptAmount(item.price)}
+                      : formatReceiptAmount(item.price))}
                 </p>
                 {savedLine && savedMoneySummary && showsLineDiscounts && savedLine.discountMinor > 0 && (
                   <p class="mt-1 text-xs text-muted-foreground">

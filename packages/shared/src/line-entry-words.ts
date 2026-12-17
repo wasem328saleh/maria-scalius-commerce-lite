@@ -47,9 +47,24 @@ export const LINE_ENTRY_WORDS_BN: LineEntryWords = {
   lineGiftCardMessageText: "বার্তা",
 };
 
-/** The catalogue's words for a language: Bangla for `bn` (`bn-BD`), else English. */
+export const LINE_ENTRY_WORDS_AR: LineEntryWords = {
+  lineCheckedText: "نعم",
+  lineUncheckedText: "لا",
+  lineOneFileText: "ملف واحد",
+  lineFilesText: "{count} ملفات",
+  lineAddOnText: "إضافة",
+  linePurchaseOptionText: "خيار الشراء",
+  lineBundleText: "حزمة",
+  lineGiftCardRecipientNameText: "اسم المستلم",
+  lineGiftCardRecipientEmailText: "بريد المستلم الإلكتروني",
+  lineGiftCardRecipientPhoneText: "أو هاتف المستلم",
+  lineGiftCardMessageText: "الرسالة",
+};
+
+/** The catalogue's words for a language: Arabic for `ar`, Bangla for `bn` (`bn-BD`), else English. */
 export function lineEntryWords(language: string | null | undefined): LineEntryWords {
-  return (language ?? "").toLowerCase().split(/[-_]/, 1)[0] === "bn" ? LINE_ENTRY_WORDS_BN : LINE_ENTRY_WORDS_EN;
+  const base = (language ?? "").toLowerCase().split(/[-_]/, 1)[0];
+  return base === "ar" ? LINE_ENTRY_WORDS_AR : base === "bn" ? LINE_ENTRY_WORDS_BN : LINE_ENTRY_WORDS_EN;
 }
 
 /** The label word of an entry the platform names by its key, or null for the merchant's or an app's own label. */

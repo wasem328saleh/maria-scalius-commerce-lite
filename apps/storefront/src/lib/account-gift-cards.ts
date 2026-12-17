@@ -18,6 +18,7 @@ import { rateLimitedText } from "@/lib/buyer-api-errors";
 import { storefrontLanguage } from "@/lib/storefront-language";
 import { pageLanguage } from "@/lib/store-time-zone";
 import { readBoundedForm } from "@/lib/bounded-body";
+import { ltr } from "@/lib/bidi";
 
 const GIFT_CARD_PAGE_COPY_EN = {
   balanceTitle: "Check a gift card balance",
@@ -99,9 +100,49 @@ const GIFT_CARD_PAGE_COPY_BN: GiftCardPageCopy = {
   adjusted: "স্টোর বদলেছে",
 };
 
-/** The gift-card pages' words in the page's language (Bangla on a Bangla page). */
+const GIFT_CARD_PAGE_COPY_AR: GiftCardPageCopy = {
+  balanceTitle: "التحقق من رصيد بطاقة الهدايا",
+  balanceIntro: "أدخل رمز بطاقة الهدايا المكوّن من 16 حرفًا لمعرفة الرصيد المتبقي فيها.",
+  codeLabel: "رمز بطاقة الهدايا",
+  checkBalance: "التحقق من الرصيد",
+  cardTitle: "بطاقة هدايا {card}",
+  balanceLabel: "الرصيد",
+  valueLabel: "القيمة",
+  expiresLabel: "تاريخ الانتهاء",
+  noExpiry: "لا تنتهي صلاحيتها",
+  statusLabel: "الحالة",
+  useAtCheckout: "لاستخدامها، أدخل الرمز في خطوة الدفع عند إتمام الشراء.",
+  notFound: "لم نجد بطاقة هدايا بهذا الرمز. تحقق منه وحاول مرة أخرى.",
+  unavailable: "تعذّر التحقق من بطاقات الهدايا الآن. حاول مرة أخرى بعد لحظات.",
+  accountTitle: "بطاقات الهدايا",
+  accountEmpty: "لا توجد بطاقات هدايا في حسابك بعد.",
+  saveTitle: "احفظ بطاقة هدايا في حسابك",
+  saveIntro: "أضف بطاقة استلمتها ليظهر رصيدها وسجلها هنا.",
+  save: "حفظ البطاقة",
+  saved: "تم حفظ بطاقة الهدايا {card} في حسابك.",
+  saveFailed: "تعذّر حفظ بطاقة الهدايا. تحقق من الرمز وحاول مرة أخرى.",
+  showCode: "عرض الرمز",
+  codeTitle: "رمز بطاقة الهدايا {card}",
+  codeHint: "احتفظ بهذا الرمز سرًا: أي شخص لديه يستطيع إنفاق الرصيد.",
+  revealFailed: "تعذّر عرض هذا الرمز الآن. حاول مرة أخرى بعد لحظات.",
+  history: "السجل",
+  signInTitle: "سجّل الدخول لرؤية بطاقات الهدايا",
+  signInBody: "تظهر بطاقات الهدايا المحفوظة في حسابك هنا بعد تسجيل الدخول.",
+  status: { active: "نشطة", disabled: "معطّلة", expired: "منتهية" },
+  issued: "صدرت",
+  usedOn: "استُخدمت في الطلب {order}",
+  usedOnAnOrder: "استُخدمت في طلب",
+  returnedFrom: "أُعيدت من الطلب {order}",
+  returnedFromAnOrder: "أُعيدت من طلب",
+  refundFrom: "استرداد من الطلب {order}",
+  refund: "استرداد",
+  adjusted: "عدّلها المتجر",
+};
+
+/** The gift-card pages' words in the page's language (Arabic on an Arabic page, Bangla on a Bangla page). */
 export function giftCardPageCopy(language: string = pageLanguage()): GiftCardPageCopy {
-  return storefrontLanguage(language) === "bn" ? GIFT_CARD_PAGE_COPY_BN : GIFT_CARD_PAGE_COPY_EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? GIFT_CARD_PAGE_COPY_AR : lang === "bn" ? GIFT_CARD_PAGE_COPY_BN : GIFT_CARD_PAGE_COPY_EN;
 }
 
 /** The status a buyer sees; an expired card keeps its balance but can't be used. */
@@ -180,7 +221,7 @@ export function giftCardTransactionText(transaction: Pick<AccountGiftCardTransac
 /** "+৳500" / "−৳250": the ledger's signed amount. */
 export function giftCardTransactionAmount(amount: number, currencyCode: string): string {
   const formatted = accountMoney(Math.abs(amount), currencyCode);
-  return amount < 0 ? `−${formatted}` : `+${formatted}`;
+  return ltr(amount < 0 ? `−${formatted}` : `+${formatted}`);
 }
 
 /** The balance page's form, read from the POST body (never a query string). */

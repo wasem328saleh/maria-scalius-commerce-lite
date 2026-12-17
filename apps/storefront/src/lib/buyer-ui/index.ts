@@ -38,6 +38,7 @@ let describedSequence = 0;
 const ACTION_FAILED = {
   en: "This action could not be completed. Try again.",
   bn: "কাজটি সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।",
+  ar: "تعذّر إتمام هذا الإجراء. حاول مرة أخرى.",
 } as const;
 const controlClass ="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const toneClasses = {
@@ -188,7 +189,10 @@ function buttonNode(node: PluginUiButton, block: BuyerUiBlock, options: BuyerUiO
         if (result.message) status.textContent = result.message;
       }
       await options.onChange?.();
-    } catch { status.textContent = ACTION_FAILED[checkoutLanguageBaseCode(document.documentElement.lang) === "bn" ? "bn" : "en"]; }
+    } catch {
+      const base = checkoutLanguageBaseCode(document.documentElement.lang);
+      status.textContent = ACTION_FAILED[base === "ar" ? "ar" : base === "bn" ? "bn" : "en"];
+    }
     finally { button.disabled = false; }
   });
   wrap.append(button, status); return wrap;

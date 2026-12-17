@@ -3,7 +3,7 @@
 // store's languages: a page reads the copy of its own language (a presence's
 // locale; the root's is the store default language). The fallback chain is
 // the translations' one: the merchant's copy of the language, else the
-// built-in copy of that language (English, Bangla), else the default
+// built-in copy of that language (English, Bangla, Arabic), else the default
 // language's copy (the one in use at checkout), else English.
 import { and, asc, desc, isNull, or, sql, type SQL } from "drizzle-orm";
 import type { Database } from "@scalius/database/client";
@@ -17,7 +17,7 @@ import {
 import { deps } from "../../cache-deps";
 
 /** The built-in copies (`CHECKOUT_LANGUAGE_PRESETS`). */
-const BUILT_IN_COPY_LOCALES: ReadonlySet<string> = new Set(["en", "bn"]);
+const BUILT_IN_COPY_LOCALES: ReadonlySet<string> = new Set(["en", "bn", "ar"]);
 
 /** The default store language: the root presence's locale. */
 export const DEFAULT_STORE_LOCALE_SQL = sql`(SELECT default_presence.locale FROM market_presences AS default_presence

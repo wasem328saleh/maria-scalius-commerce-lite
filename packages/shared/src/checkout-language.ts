@@ -1,4 +1,5 @@
 import {
+  ARABIC_CHECKOUT_LANGUAGE_DATA,
   BANGLA_CHECKOUT_LANGUAGE_DATA,
   ENGLISH_CHECKOUT_LANGUAGE_DATA,
   type CheckoutLanguageData,
@@ -8,7 +9,7 @@ import { checkoutLanguageBaseCode } from "./checkout-language-format";
 
 export { checkoutLanguageBaseCode };
 // The catalogue's data lives in its own module, which the API Worker ships as a Text module.
-export { BANGLA_CHECKOUT_LANGUAGE_DATA, ENGLISH_CHECKOUT_LANGUAGE_DATA, type CheckoutLanguageData, type CheckoutLanguageKey };
+export { ARABIC_CHECKOUT_LANGUAGE_DATA, BANGLA_CHECKOUT_LANGUAGE_DATA, ENGLISH_CHECKOUT_LANGUAGE_DATA, type CheckoutLanguageData, type CheckoutLanguageKey };
 
 export const CHECKOUT_LANGUAGE_KEYS = /* @__PURE__ */ Object.freeze(
   /* @__PURE__ */ Object.keys(ENGLISH_CHECKOUT_LANGUAGE_DATA) as CheckoutLanguageKey[],
@@ -169,6 +170,7 @@ export const CHECKOUT_LANGUAGE_LONG_TEXT_KEYS =/* @__PURE__ */ new Set<CheckoutL
 const CHECKOUT_LANGUAGE_PRESETS: Record<string, CheckoutLanguageData> = {
   en: ENGLISH_CHECKOUT_LANGUAGE_DATA,
   bn: BANGLA_CHECKOUT_LANGUAGE_DATA,
+  ar: ARABIC_CHECKOUT_LANGUAGE_DATA,
 };
 
 function parseStoredLanguageData(value: unknown): Record<string, unknown> {

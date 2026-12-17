@@ -38,6 +38,7 @@ import {
 } from "./fixtures";
 import { fixtureObject, objectMediaIds } from "./objects";
 import { NOOR_EXTENSION, noorSectionSurfaces } from "./noor";
+import { ARABIC_CHECKOUT_LANGUAGE_DATA } from "@scalius/shared/checkout-language";
 import { GALLERY_LISTING_EXTENSION } from "./listing-app-extension";
 import { GALLERY_CHROME_EXTENSION, GALLERY_FORGED_CHROME_EXTENSION, galleryProbeChromeApp } from "./chrome-app-extension";
 
@@ -145,8 +146,9 @@ function layout(entry: GalleryEntry) {
     buyerUiSlots: [...new Set(checkoutApps(entry).map((block) => block.target))],
     business: entry.scenario.locale === "bn" ? { ...business, companyName: BANGLA_STORE_NAME } : business,
     seo: { socialImage: "", returnPolicy: { enabled: true, category: "finite", returnWindowDays: 7, returnFees: "free" } },
-    // The API serves the store language; a Bangla store speaks Bangla in its chrome too.
+    // The API serves the store language; a Bangla or Arabic store speaks its language in its chrome too.
     ...(entry.scenario.locale === "bn" ? { storefrontCopy: { languageCode: "bn" } } : {}),
+    ...(entry.scenario.locale === "ar" ? { storefrontCopy: { languageCode: "ar" } } : {}),
     timeZone: "Asia/Dhaka",
     // The Platform settings take origins: the gallery server answers `/api/v1`
     // on its own origin (by the page's Referer in the browser), so the page's
@@ -464,6 +466,20 @@ const PROTECTION_INPUTS = {
 /** Recorded reads nothing answered (gallery index "missing reads"). */
 export const unansweredReads = new Map<string, Set<string>>();
 
+/** The active checkout language of the fixture store: the built-in Arabic copy for the Arabic scenario, else none (the page's English default). */
+function activeCheckoutLanguage(entry: GalleryEntry) {
+  if (entry.scenario.locale !== "ar") return null;
+  return {
+    id: "builtin:ar",
+    name: "ar",
+    code: "ar",
+    languageData: { ...ARABIC_CHECKOUT_LANGUAGE_DATA },
+    fieldVisibility: { showOrderNotesField: true, showAreaField: true },
+    isActive: false,
+    isDefault: false,
+  };
+}
+
 function answer(entry: GalleryEntry, path: string, search: URLSearchParams): unknown {
   // The account's pages: the signed-in buyer's own reads (gallery/account.ts).
   if ((GALLERY_ACCOUNT_PAGES as readonly string[]).includes(entry.page)) {
@@ -562,7 +578,7 @@ function answer(entry: GalleryEntry, path: string, search: URLSearchParams): unk
   if (path === "/api/v1/locations/zones") return [{ id: "dhanmondi", name: "Dhanmondi" }, { id: "gulshan", name: "Gulshan" }];
   if (path === "/api/v1/locations/areas") return [];
   if (path === "/api/v1/locations/cities") return [{ id: "dhaka", name: "Dhaka" }, { id: "chattogram", name: "Chattogram" }, { id: "sylhet", name: "Sylhet" }];
-  if (path === "/api/v1/checkout-languages/active") return { language: null };
+  if (path === "/api/v1/checkout-languages/active") return { language: activeCheckoutLanguage(entry) };
   if (path === "/api/v1/navigation/categories") return fixtureCategoryTree();
   if (path === "/api/v1/navigation") return fixtureMenu();
   const rules = /^\/api\/v1\/address-rules\/([A-Z]{2})$/.exec(path);

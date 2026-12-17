@@ -327,7 +327,7 @@ export function seedRuntimeStoreLanguage(code: unknown): void {
   const store = getRuntime();
   if (!store || store.STORE_LANGUAGE || typeof code !== "string") return;
   const language = baseLanguage(code);
-  if (language === "bn" || language === "en") store.STORE_LANGUAGE = language;
+  if (language === "bn" || language === "ar" || language === "en") store.STORE_LANGUAGE = language;
 }
 
 /** The language of this page's store words, seeded from this request's layout payload, if any. */

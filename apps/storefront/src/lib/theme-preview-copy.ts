@@ -75,7 +75,30 @@ const BN: ThemePreviewCopy = {
   exitPreview: "প্রিভিউ বন্ধ করুন",
 };
 
-/** The preview's words in the store's language (Bangla for `bn…`, else English). */
+const AR: ThemePreviewCopy = {
+  documentTitle: "معاينة مسودة الواجهة",
+  title: "معاينة المسودة",
+  revisions: (draft, published) => `المسودة r${draft} · المنشور r${published}`,
+  width: "عرض المعاينة",
+  devices: { full: "كامل", desktop: "سطح المكتب", mobile: "الجوال" },
+  exit: "خروج",
+  frameTitle: (path) => `معاينة مسودة الواجهة لـ ${path}`,
+  unavailableTitle: "معاينة المسودة غير متاحة",
+  ended: "انتهت صلاحية هذه المعاينة أو لم تعد صالحة. ارجع إلى إعدادات الثيم وافتح معاينة جديدة.",
+  noAnswer: "لم يستجب متجرك الآن، لذا تبقى هذه المعاينة مفتوحة. حاول مرة أخرى بعد لحظات.",
+  retry: "حاول مرة أخرى",
+  openStore: "فتح المتجر",
+  dashboard: "العودة إلى لوحة التحكم",
+  buyerPageTitle: "لا يمكن معاينة هذه الصفحة",
+  buyerPage: "الدفع والحسابات والإيصالات وتتبع الطلبات صفحات خاصة بكل مشترٍ، لذا لا يُعرض ثيم مسودة عليها أبدًا. يعرض محرر الثيم الدفع والإيصال والحساب بدلًا من ذلك بطلب تجريبي.",
+  notAPageTitle: "هذه ليست صفحة متجر",
+  notAPage: "تعرض المعاينة صفحات متجرك. افتح الصفحة الرئيسية لمتابعة المعاينة.",
+  openHome: "فتح الرئيسية",
+  exitPreview: "الخروج من المعاينة",
+};
+
+/** The preview's words in the store's language (Arabic for `ar…`, Bangla for `bn…`, else English). */
 export function themePreviewCopy(languageCode: unknown): ThemePreviewCopy {
-  return storefrontLanguage(languageCode) === "bn" ? BN : EN;
+  const lang = storefrontLanguage(languageCode);
+  return lang === "ar" ? AR : lang === "bn" ? BN : EN;
 }

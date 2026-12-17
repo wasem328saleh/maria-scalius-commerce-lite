@@ -6,6 +6,7 @@
 // can say what they see. Counts arrive already in the page's digits.
 import { storefrontLanguage } from "./storefront-language";
 import { pageLanguage } from "./store-time-zone";
+import { ltr } from "./bidi";
 
 export interface CartLineCopy {
   updateQuantity: (count: string) => string;
@@ -85,7 +86,31 @@ const BN: CartLineCopy = {
   answerLess: "কম দেখুন",
 };
 
-const COPY = { en: EN, bn: BN } as const;
+const AR: CartLineCopy = {
+  updateQuantity: (count) => `تحديث الكمية إلى ${count}`,
+  updateQuantityFor: (count, line) => `تحديث الكمية إلى ${count} لـ ${line}`,
+  refreshPrice: "تحديث السعر",
+  refreshPriceFor: (line) => `تحديث سعر ${line}`,
+  editDetails: "تعديل التفاصيل",
+  editDetailsFor: (line) => `تعديل تفاصيل ${line}`,
+  chooseOption: "اختر خيارًا",
+  chooseOptionFor: (line) => `اختر خيارًا لـ ${line}`,
+  remove: "إزالة",
+  removeFor: (line) => `إزالة ${line} من السلة`,
+  removeUnavailable: (count) => `إزالة غير المتاح (${count})`,
+  updateQuantities: (count) => `تحديث الكميات (${count})`,
+  refreshPrices: (count) => `تحديث الأسعار (${count})`,
+  freeLine: (price) => `مجاني، كان ${ltr(price)}`,
+  each: "للقطعة",
+  digital: "منتج رقمي، بلا شحن",
+  service: "خدمة، بلا شحن",
+  shipsFree: "شحن مجاني",
+  atLimit: (count) => `المتوفر ${count} فقط، وكلها في سلتك`,
+  answerMore: "عرض المزيد",
+  answerLess: "عرض أقل",
+};
+
+const COPY = { en: EN, bn: BN, ar: AR } as const;
 
 /** A cart line's action words in the page's language (Bangla on a Bangla page). */
 export function cartLineCopy(language: string = pageLanguage()): CartLineCopy {

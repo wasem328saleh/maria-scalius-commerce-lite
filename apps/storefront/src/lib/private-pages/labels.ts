@@ -29,31 +29,33 @@ export function withCartLabels(words: CheckoutLanguageData, labels: Readonly<Rec
  * labels that name an action or an amount), in each language core translates. A
  * page in another language reads the English.
  */
-export const PRIVATE_LABEL_VARIANT_WORDS: Readonly<Record<string, Readonly<{ en: string; bn: string }>>> = {
-  "continue-shopping": { en: "Continue shopping", bn: "কেনাকাটা চালিয়ে যান" },
-  "keep-shopping": { en: "Keep shopping", bn: "আরও কেনাকাটা করুন" },
-  "back-to-store": { en: "Back to store", bn: "দোকানে ফিরে যান" },
-  "start-shopping": { en: "Start shopping", bn: "কেনাকাটা শুরু করুন" },
-  "browse-products": { en: "Browse products", bn: "পণ্য দেখুন" },
-  subtotal: { en: "Subtotal", bn: "সাবটোটাল" },
-  "items-total": { en: "Items total", bn: "পণ্যের মোট" },
-  "show-summary": { en: "Show order summary", bn: "অর্ডারের সারাংশ দেখুন" },
-  "show-cart": { en: "Show cart", bn: "কার্ট দেখুন" },
-  "hide-summary": { en: "Hide order summary", bn: "অর্ডারের সারাংশ লুকান" },
-  "hide-cart": { en: "Hide cart", bn: "কার্ট লুকান" },
-  "go-back": { en: "Go back", bn: "ফিরে যান" },
-  cancel: { en: "Cancel", bn: "বাতিল" },
-  confirm: { en: "Confirm", bn: "নিশ্চিত করুন" },
-  "continue-checkout": { en: "Continue checkout", bn: "চেকআউট চালিয়ে যান" },
-  "agree-and-continue": { en: "Agree and continue", bn: "সম্মত হয়ে এগিয়ে যান" },
-  checkout: { en: "Checkout", bn: "চেকআউট" },
-  "proceed-to-checkout": { en: "Proceed to checkout", bn: "চেকআউটে এগিয়ে যান" },
-  "view-cart": { en: "View cart", bn: "কার্ট দেখুন" },
-  "go-to-cart": { en: "Go to cart", bn: "কার্টে যান" },
+export const PRIVATE_LABEL_VARIANT_WORDS: Readonly<Record<string, Readonly<{ en: string; bn: string; ar: string }>>> = {
+  "continue-shopping": { en: "Continue shopping", bn: "কেনাকাটা চালিয়ে যান", ar: "متابعة التسوق" },
+  "keep-shopping": { en: "Keep shopping", bn: "আরও কেনাকাটা করুন", ar: "مواصلة التسوق" },
+  "back-to-store": { en: "Back to store", bn: "দোকানে ফিরে যান", ar: "العودة إلى المتجر" },
+  "start-shopping": { en: "Start shopping", bn: "কেনাকাটা শুরু করুন", ar: "ابدأ التسوق" },
+  "browse-products": { en: "Browse products", bn: "পণ্য দেখুন", ar: "تصفح المنتجات" },
+  subtotal: { en: "Subtotal", bn: "সাবটোটাল", ar: "المجموع الفرعي" },
+  "items-total": { en: "Items total", bn: "পণ্যের মোট", ar: "إجمالي الأصناف" },
+  "show-summary": { en: "Show order summary", bn: "অর্ডারের সারাংশ দেখুন", ar: "عرض ملخص الطلب" },
+  "show-cart": { en: "Show cart", bn: "কার্ট দেখুন", ar: "عرض السلة" },
+  "hide-summary": { en: "Hide order summary", bn: "অর্ডারের সারাংশ লুকান", ar: "إخفاء ملخص الطلب" },
+  "hide-cart": { en: "Hide cart", bn: "কার্ট লুকান", ar: "إخفاء السلة" },
+  "go-back": { en: "Go back", bn: "ফিরে যান", ar: "رجوع" },
+  cancel: { en: "Cancel", bn: "বাতিল", ar: "إلغاء" },
+  confirm: { en: "Confirm", bn: "নিশ্চিত করুন", ar: "تأكيد" },
+  "continue-checkout": { en: "Continue checkout", bn: "চেকআউট চালিয়ে যান", ar: "متابعة الدفع" },
+  "agree-and-continue": { en: "Agree and continue", bn: "সম্মত হয়ে এগিয়ে যান", ar: "أوافق وتابع" },
+  checkout: { en: "Checkout", bn: "চেকআউট", ar: "إتمام الدفع" },
+  "proceed-to-checkout": { en: "Proceed to checkout", bn: "চেকআউটে এগিয়ে যান", ar: "المتابعة إلى الدفع" },
+  "view-cart": { en: "View cart", bn: "কার্ট দেখুন", ar: "عرض السلة" },
+  "go-to-cart": { en: "Go to cart", bn: "কার্টে যান", ar: "الذهاب إلى السلة" },
 };
 
-const inLanguage = (words: Readonly<{ en: string; bn: string }>, language: string): string =>
-  language.toLowerCase().split(/[-_]/)[0] === "bn" ? words.bn : words.en;
+const inLanguage = (words: Readonly<{ en: string; bn: string; ar: string }>, language: string): string => {
+  const base = language.toLowerCase().split(/[-_]/)[0];
+  return base === "ar" ? words.ar : base === "bn" ? words.bn : words.en;
+};
 
 /** A label variant's words in the page's language (its base language; English for one core does not translate). */
 export function privateLabelVariantWords(variant: string, language: string): string | null {
@@ -67,8 +69,8 @@ export function privateLabelVariantWords(variant: string, language: string): str
  * translates; a page in another language reads the English.
  */
 export const PRIVATE_VARIANT_WORDS = {
-  remove: { en: "Remove", bn: "সরান" },
-  items: { en: "Items", bn: "পণ্য" },
+  remove: { en: "Remove", bn: "সরান", ar: "إزالة" },
+  items: { en: "Items", bn: "পণ্য", ar: "الأصناف" },
 } as const;
 
 export function privateVariantWord(key: keyof typeof PRIVATE_VARIANT_WORDS, language: string): string {

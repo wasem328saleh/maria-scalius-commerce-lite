@@ -37,9 +37,10 @@ export interface AddOnTotalRow {
 }
 
 /** The neutral title of folded rows when no app name is known (a receipt names no app): the host's words. */
-export const ADD_ON_FOLD_WORDS = { en: "Add-ons", bn: "অ্যাড-অন" } as const;
+export const ADD_ON_FOLD_WORDS = { en: "Add-ons", bn: "অ্যাড-অন", ar: "الإضافات" } as const;
 export function addOnFoldLabel(language: string | null | undefined): string {
-  return /^bn\b/iu.test(language ?? "") ? ADD_ON_FOLD_WORDS.bn : ADD_ON_FOLD_WORDS.en;
+  const base = (language ?? "").trim().toLowerCase().split(/[-_]/, 1)[0];
+  return base === "ar" ? ADD_ON_FOLD_WORDS.ar : base === "bn" ? ADD_ON_FOLD_WORDS.bn : ADD_ON_FOLD_WORDS.en;
 }
 
 /** Well-formed detail lines (text within `ADD_ON_TITLE_MAX`), at most `max`; null when the value is not a list of them. */

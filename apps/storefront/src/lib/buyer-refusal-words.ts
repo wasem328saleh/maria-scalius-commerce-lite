@@ -22,7 +22,7 @@ export interface BuyerRefusalWords {
   paymentMethodNotAccepted: string;
 }
 
-export const BUYER_REFUSAL_WORDS: Readonly<Record<"en" | "bn", BuyerRefusalWords>> = {
+export const BUYER_REFUSAL_WORDS: Readonly<Record<"en" | "bn" | "ar", BuyerRefusalWords>> = {
   en: {
     attachmentsPending: "Send or remove the images you already added first.",
     uploadsPending: "You have added many files. Place your order or remove some files first.",
@@ -40,5 +40,14 @@ export const BUYER_REFUSAL_WORDS: Readonly<Record<"en" | "bn", BuyerRefusalWords
     warrantyClaimOpen: "এই পণ্যের একটি ওয়ারেন্টি দাবি এখনো খোলা আছে। আপনার ওয়ারেন্টি থেকে সেটি দেখুন।",
     orderBusy: "অর্ডারটি এখন হালনাগাদ হচ্ছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।",
     paymentMethodNotAccepted: "স্টোরের পেমেন্ট পদ্ধতিগুলো দিয়ে এই অর্ডারের টাকা অনলাইনে দেওয়া যাবে না। পেমেন্টের জন্য স্টোরের সাথে যোগাযোগ করুন।",
+  },
+  ar: {
+    attachmentsPending: "أرسل الصور التي أضفتها مسبقًا أو أزلها أولًا.",
+    uploadsPending: "أضفت ملفات كثيرة. أكّد طلبك أو أزل بعض الملفات أولًا.",
+    answersTooMany: "سلتك تحتوي على تفاصيل تخصيص كثيرة جدًا. أزل بعض الأصناف أو التفاصيل ثم حاول مرة أخرى.",
+    warrantyNotActive: "لا يمكن تقديم مطالبة على هذا الضمان الآن. تواصل مع المتجر إذا احتجت إلى مساعدة.",
+    warrantyClaimOpen: "يوجد لهذا الصنف طلب ضمان مفتوح بالفعل. تابعه من قسم الضمانات.",
+    orderBusy: "يجري تحديث هذا الطلب. حاول مرة أخرى بعد بضع دقائق.",
+    paymentMethodNotAccepted: "لا يمكن دفع هذا الطلب عبر الإنترنت بطرق الدفع المتاحة في المتجر. تواصل مع المتجر لإتمام الدفع.",
   },
 };

@@ -7,6 +7,7 @@
 import { checkoutText } from "@/lib/checkout-text";
 import { formatMoney } from "@/lib/currency";
 import { formatDiscountLineLabel } from "@scalius/shared/checkout-language-format";
+import { ltr } from "@/lib/bidi";
 import type { CheckoutLanguageData } from "@scalius/shared/checkout-language";
 // From quote-facts, not tax-quote-contract: the contract re-exports it, and importing through it keeps the whole quote parser in the cart page's first download.
 import {
@@ -175,7 +176,7 @@ export function renderDiscountPanel(
     if (line.amount <= 0) return [];
     const row = element("div", "flex justify-between gap-3 text-sm text-primary");
     row.dataset.discountLine = discountLineKey(line, position);
-    row.append(element("span", "min-w-0", formatDiscountLineLabel(copy.discountText, line)), element("span", "shrink-0 font-medium tabular-nums", `-${formatMoney(line.amount)}`));
+    row.append(element("span", "min-w-0", formatDiscountLineLabel(copy.discountText, line)), element("span", "shrink-0 font-medium tabular-nums", ltr(`-${formatMoney(line.amount)}`)));
     return [row];
   }));
 

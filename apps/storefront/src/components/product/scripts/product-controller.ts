@@ -997,7 +997,10 @@ function updatePrice() {
   });
   const badge = claim.percentOff !== null ? formatDiscountBadge(pricing.originalPrice, pricing.finalPrice) : null;
   if (cache.discountBadge) {
-    cache.discountBadge.textContent = badge ?? "";
+    // The badge's text sits in its own left-to-right run (`BuyFormPrice.astro`'s `<bdi dir="ltr">`),
+    // so a right-to-left page never reads "-15%" as "15%-".
+    const badgeText = cache.discountBadge.querySelector("bdi") ?? cache.discountBadge;
+    badgeText.textContent = badge ?? "";
     cache.discountBadge.classList.toggle("hidden", !badge);
   }
 }

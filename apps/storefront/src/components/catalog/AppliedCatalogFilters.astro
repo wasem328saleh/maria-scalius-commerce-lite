@@ -11,6 +11,7 @@ import {
   type ProductListFilterState,
 } from "@/lib/product-list-query";
 import { formatMoney } from "@/lib/currency";
+import { ltr } from "@/lib/bidi";
 import { catalogCopy } from "@/lib/catalog-copy";
 import { formatPageNumber } from "@/lib/store-time-zone";
 import { currentRequestTheme } from "@/lib/storefront-theme-context";
@@ -135,7 +136,7 @@ const maxPrice = single("maxPrice");
 if (minPrice || maxPrice) {
   const priceLabel =
     minPrice && maxPrice
-      ? `${money(minPrice)}–${money(maxPrice)}`
+      ? ltr(`${money(minPrice)}–${money(maxPrice)}`)
       : minPrice
         ? copy.filters.fromAmount(money(minPrice))
         : copy.filters.upTo(money(maxPrice!));

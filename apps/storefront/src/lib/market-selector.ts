@@ -115,7 +115,7 @@ export interface MarketSelectorCopy {
   dismiss: string;
 }
 
-const COPY: Record<"en" | "bn", MarketSelectorCopy> = {
+const COPY: Record<"en" | "bn" | "ar", MarketSelectorCopy> = {
   en: {
     label: "Country/region",
     languageLabel: "Language",
@@ -132,10 +132,19 @@ const COPY: Record<"en" | "bn", MarketSelectorCopy> = {
     go: "যান",
     dismiss: "বন্ধ করুন",
   },
+  ar: {
+    label: "الدولة/المنطقة",
+    languageLabel: "اللغة",
+    submit: "تحديث",
+    suggestion: "هل تتسوق من {country}؟ شاهد متجر بلدك.",
+    go: "انتقل",
+    dismiss: "إغلاق",
+  },
 };
 
 export function marketSelectorCopy(language: string | null | undefined): MarketSelectorCopy {
-  return language?.toLowerCase().startsWith("bn") ? COPY.bn : COPY.en;
+  const base = (language ?? "").toLowerCase().split(/[-_]/, 1)[0];
+  return base === "ar" ? COPY.ar : base === "bn" ? COPY.bn : COPY.en;
 }
 
 /** A same-origin page path (its presence removed), else the home page. */

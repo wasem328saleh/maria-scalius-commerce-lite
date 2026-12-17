@@ -94,9 +94,46 @@ const CART_SHARE_COPY_BN: CartShareCopy = {
   replaces: "এটি {time}-এ শেয়ার করা কার্টের জায়গা নেবে।",
 };
 
-/** A shared cart's words in the page's language (Bangla on a Bangla page). */
+const CART_SHARE_COPY_AR: CartShareCopy = {
+  share: "شارك سلتي",
+  consent: "سيرى الموظفون في هذه المحادثة هذه الأصناف والكميات. لن يتحدّث هذا إذا تغيّرت سلتك.",
+  sent: "تمت مشاركة السلة. لا يُبلَّغ الموظفون. أرسل رسالة إن أردت ردًا.",
+  empty: "سلتك فارغة. أضف أصنافًا لمشاركتها.",
+  emptyUpdate: "سلتك فارغة. هل تريد إيقاف مشاركة سلتك السابقة؟",
+  limits: "يمكنك مشاركة حتى 99 منتجًا، وبحد أقصى 99 من كل منها. عدّل سلتك لمشاركتها.",
+  unchanged: "لا تغييرات منذ آخر مشاركة.",
+  conflict: "تغيّرت سلتك المشاركة في نافذة أخرى. راجعها وشاركها من جديد.",
+  shareUnconfirmed: "تعذّر تأكيد مشاركة سلتك.",
+  stopUnconfirmed: "تعذّر تأكيد إيقاف المشاركة.",
+  unavailable: "بعض الأصناف لا يمكن مشاركتها الآن. أزلها من سلتك وحاول مرة أخرى.",
+  loadFailed: "تعذّر تحميل سلتك المشاركة. حاول مرة أخرى.",
+  accountChanged: "تغيّر حسابك. أعد تحميل المحادثة لمشاركة سلتك.",
+  dialogTitle: "شارك سلتك",
+  update: "تحديث",
+  stopSharing: "إيقاف المشاركة",
+  snapshot: "لقطة ثابتة. لا تتحدّث مع سلتك.",
+  tryAgain: "حاول مرة أخرى",
+  cancel: "إلغاء",
+  shareCart: "مشاركة السلة",
+  updateShared: "تحديث السلة المشاركة",
+  checking: "جارٍ التحقق…",
+  checkingShared: "جارٍ التحقق من السلة المشاركة…",
+  notAvailable: "هذه المحادثة غير متاحة. أعد التحميل للتحقق من صلاحيتك.",
+  noLongerAvailable: "لم تعد متاحة",
+  quantity: "الكمية {count}",
+  stopped: "أوقفت مشاركة سلتك · {time}",
+  shared: "السلة المشاركة · {products} · {time}",
+  products: { one: "{count} منتج", other: "{count} منتجات" },
+  items: { one: "{count} صنف", other: "{count} أصناف" },
+  confirmShare: "مشاركة {products} ({items})؟",
+  confirmUpdate: "تحديث السلة المشاركة: {products} ({items})؟",
+  replaces: "هذا يحل محل ما شاركته في {time}.",
+};
+
+/** A shared cart's words in the page's language (Arabic on an Arabic page, Bangla on a Bangla page). */
 export function cartShareCopy(language: string = pageLanguage()): CartShareCopy {
-  return storefrontLanguage(language) === "bn" ? CART_SHARE_COPY_BN : CART_SHARE_COPY_EN;
+  const lang = storefrontLanguage(language);
+  return lang === "ar" ? CART_SHARE_COPY_AR : lang === "bn" ? CART_SHARE_COPY_BN : CART_SHARE_COPY_EN;
 }
 
 export function validSharedCartLines(value: unknown): value is SharedCartLine[] {

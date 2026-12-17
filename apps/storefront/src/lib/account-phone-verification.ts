@@ -11,6 +11,7 @@
 // proven. Numbers and codes travel only in a request body, never in a URL.
 
 import { pagePhone } from "@/lib/checkout-text";
+import { ltr } from "@/lib/bidi";
 import {
   sendPhoneVerificationCode,
   verifyPhone,
@@ -131,6 +132,22 @@ const TWO_CODE_WORDS: Readonly<Record<StorefrontLanguage, TwoCodeWords>> = {
     invalidNumber: "সঠিক ফোন নম্বর লিখুন।",
     bdMobileRequired: "বাংলাদেশের মোবাইল নম্বর লিখুন, যেমন ০১৭১২-৩৪৫৬৭৮।",
     countryNotAccepted: "এই স্টোর ওই দেশের ফোন নম্বর নেয় না।",
+  },
+  ar: {
+    targets: { email: "بريدك الإلكتروني", phone: "هاتفك الحالي", number: (phone) => ltr(phone) },
+    sent: (current, number) => `أرسلنا رمزًا إلى ${current} ورمزًا آخر إلى ${number}.`,
+    codeSentTo: (target) => `الرمز المرسل إلى ${target}`,
+    enterCodeSentTo: (target) => `أدخل الرمز الذي أرسلناه إلى ${target}.`,
+    codesStillValid: "الرموز التي أرسلناها ما زالت صالحة. أدخلها أدناه.",
+    wrongCode: "أحد الرمزين غير صحيح. تحقق من الرمزين وحاول مرة أخرى.",
+    expiredCode: "لم يعد بالإمكان استخدام هذين الرمزين. أرسل رمزين جديدين.",
+    noSignInToConfirm: "لا يمكننا إرسال رمز إلى طريقة تسجيل دخولك الحالية. اطلب من المتجر التحقق من هاتفك نيابة عنك.",
+    phoneOnAnotherAccount: "رقم الهاتف هذا موثَّق في حساب آخر. سجّل الدخول به بدلًا من ذلك.",
+    enterNumber: "أدخل رقم الهاتف الجديد.",
+    sameNumber: "هذا رقم هاتفك بالفعل.",
+    invalidNumber: "أدخل رقم هاتف صالحًا.",
+    bdMobileRequired: `أدخل رقم جوال بنغلاديشي، مثل ${ltr("01712-345678")}.`,
+    countryNotAccepted: "هذا المتجر لا يقبل أرقام الهواتف من هذا البلد.",
   },
 };
 

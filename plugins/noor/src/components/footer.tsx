@@ -57,7 +57,7 @@ export function Footer({ data, settings, context }: FooterProps<FooterSettings>)
         {data.policies.map((policy) => <><span aria-hidden="true"> · </span><a href={policy.url}>{policy.title}</a></>)}
       </p>
       {payments.length > 0 ? (
-        <ul class="noor-payments" aria-label={t(context, { en: "We accept", bn: "আমরা গ্রহণ করি" })}>
+        <ul class="noor-payments" aria-label={t(context, { en: "We accept", bn: "আমরা গ্রহণ করি", ar: "نقبل الدفع بـ" })}>
           {payments.map((name) => <li>{name}</li>)}
         </ul>
       ) : null}
@@ -75,7 +75,7 @@ export function Footer({ data, settings, context }: FooterProps<FooterSettings>)
               {text(settings.newsletter_text) ? <p {...editable(context, "newsletter_text")}>{settings.newsletter_text}</p> : null}
             </div>
             <a class="noor-btn is-light" href={data.routes.newsletter}>
-              <span {...editable(context, "newsletter_button")}>{text(settings.newsletter_button) ?? t(context, { en: "Join the list", bn: "যুক্ত হন" })}</span>
+              <span {...editable(context, "newsletter_button")}>{text(settings.newsletter_button) ?? t(context, { en: "Join the list", bn: "যুক্ত হন", ar: "انضم إلى القائمة" })}</span>
               <Icon name="arrow" size={16} />
             </a>
           </section>
@@ -99,7 +99,7 @@ export function Footer({ data, settings, context }: FooterProps<FooterSettings>)
               <ul class="noor-social">
                 {/* The store's profiles as saved: its label names the link, its icon from Files replaces the glyph. */}
                 {data.store.social.map((link) => {
-                  const name = link.label?.trim() || socialNetworkName(link.network) || t(context, { en: "Social", bn: "সোশ্যাল" });
+                  const name = link.label?.trim() || socialNetworkName(link.network) || t(context, { en: "Social", bn: "সোশ্যাল", ar: "تواصل اجتماعي" });
                   return (
                     <li>
                       <a href={link.url} rel="noopener" target="_blank" aria-label={name} title={name}>

@@ -1,4 +1,5 @@
 import { checkoutText, pagePhone } from "@/lib/checkout-text";
+import { ltr } from "@/lib/bidi";
 import { readBuyerAttributes } from "@/lib/buyer-ui/state";
 import { buyerUiDrawn, buyerUiPending, renderBuyerUiWhenNeeded } from "@/lib/buyer-ui/lazy";
 import { cartStore, hydrateCartFromStorage, removeOrderedLines, syncCartFromStorage } from "@/store/cart";
@@ -823,7 +824,7 @@ export function renderOrderSummaryDetails(
     const row = appendSummaryRow(
       details,
       formatDiscountLineLabel(checkoutCopy.discountText, discount),
-      `-${currencyFmt(discount.amount, quote)}`,
+      ltr(`-${currencyFmt(discount.amount, quote)}`),
       "flex justify-between gap-3 text-primary",
     );
     row.dataset.discountLine = discountLineKey(discount, position);
@@ -851,7 +852,7 @@ export function renderOrderSummaryDetails(
       appendSummaryRow(
         details,
         checkoutText(giftCopy.giftCardLineText, { card: giftCardChipLabel(tender.last4) }),
-        `-${currencyFmt(tender.applied, quote)}`,
+        ltr(`-${currencyFmt(tender.applied, quote)}`),
         "flex justify-between gap-3 text-primary",
       ).dataset.summaryRow = "paid";
     }
@@ -1522,7 +1523,7 @@ function renderGiftCardChips(): void {
       chip,
       "span",
       "font-medium tabular-nums text-foreground",
-      tender && quote ? `${label} −${currencyFmt(tender.applied, quote)}` : label,
+      tender && quote ? `${label} ${ltr(`−${currencyFmt(tender.applied, quote)}`)}` : label,
     );
     const remove = document.createElement("button");
     remove.type = "button";

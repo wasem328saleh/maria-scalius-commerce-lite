@@ -1,5 +1,6 @@
 ---
 import { checkoutText } from "@/lib/checkout-text";
+import { ltr } from "@/lib/bidi";
 import { LINE_PURCHASE_OPTIONS_MAX } from "@scalius/shared/line-properties";
 import { formatNumber } from "@scalius/shared/locale-format";
 import Icon from "@/components/icons/Icon.astro";
@@ -249,7 +250,7 @@ const noScriptChoices = options.length > 0
 const noScriptPriced = new Set(noScriptChoices.map((choice) => choice.price)).size > 1;
 const noScriptVariants = noScriptChoices.map((choice) => ({
   id: choice.id,
-  label: noScriptPriced ? `${choice.label} — ${formatPrice(choice.price)}` : choice.label,
+  label: noScriptPriced ? `${choice.label} — ${ltr(formatPrice(choice.price))}` : choice.label,
 }));
 // "From" only when the buyer's choices really are priced differently.
 const showsStartingPrice =

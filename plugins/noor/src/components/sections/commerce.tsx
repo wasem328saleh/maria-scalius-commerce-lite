@@ -56,7 +56,7 @@ export function ProductShowcase({ settings, context, instanceId }: SectionProps<
         link={text(settings.link)} linkLabel={text(settings.link_label)} context={context} />
       {tabs.length > 1 ? (
         <div class="noor-tabs">
-          <div class="noor-tablist" role="radiogroup" aria-label={heading ?? t(context, { en: "Products", bn: "পণ্য" })}>
+          <div class="noor-tablist" role="radiogroup" aria-label={heading ?? t(context, { en: "Products", bn: "পণ্য", ar: "المنتجات" })}>
             {tabs.map((tab, index) => (
               <label class="noor-tab">
                 <input type="radio" name={name} value={String(index)} checked={index === 0} class="noor-tab-input" />
@@ -88,7 +88,7 @@ export interface FeaturedSettings {
 
 export function FeaturedProduct({ settings, context }: SectionProps<FeaturedSettings>) {
   const product = settings.product;
-  if (!product) return <Empty context={context} words={{ en: "Choose the product to feature in the section's settings.", bn: "সেকশনের সেটিংসে যে প্রোডাক্টটি দেখাবেন সেটি বাছুন।" }} />;
+  if (!product) return <Empty context={context} words={{ en: "Choose the product to feature in the section's settings.", bn: "সেকশনের সেটিংসে যে প্রোডাক্টটি দেখাবেন সেটি বাছুন।", ar: "اختر المنتج الذي تريد عرضه في إعدادات القسم." }} />;
   const photo = settings.image ?? product.image;
   const points = settings.points.flatMap((point) => (text(point.text) ? [text(point.text)!] : []));
   return (
@@ -115,11 +115,11 @@ export function FeaturedProduct({ settings, context }: SectionProps<FeaturedSett
           ) : null}
           <div class="noor-actions-row">
             {product.soldOut
-              ? <span class="noor-badge is-muted is-inline">{t(context, { en: "Sold out", bn: "স্টক শেষ" })}</span>
+              ? <span class="noor-badge is-muted is-inline">{t(context, { en: "Sold out", bn: "স্টক শেষ", ar: "نفدت الكمية" })}</span>
               : <a class="noor-btn is-solid is-large" {...quickAdd(product)}>
                 <span {...editable(context, "button")}>{text(settings.button) ?? cardActionWords(product, context)}</span>
               </a>}
-            <a class="noor-more" href={product.url}>{t(context, { en: "View details", bn: "বিস্তারিত দেখুন" })}<Icon name="arrow" size={16} /></a>
+            <a class="noor-more" href={product.url}>{t(context, { en: "View details", bn: "বিস্তারিত দেখুন", ar: "عرض التفاصيل" })}<Icon name="arrow" size={16} /></a>
           </div>
         </div>
       </div>
@@ -168,7 +168,7 @@ export function ShopTheLook({ settings, context }: SectionProps<LookSettings>) {
               <div class="noor-spot-card">
                 <strong>{spot.title}</strong>
                 {text(spot.text) ? <p>{spot.text}</p> : null}
-                {text(spot.link) ? <a href={spot.link!} class="noor-more">{t(context, { en: "View", bn: "দেখুন" })}<Icon name="arrow" size={14} /></a> : null}
+                {text(spot.link) ? <a href={spot.link!} class="noor-more">{t(context, { en: "View", bn: "দেখুন", ar: "عرض" })}<Icon name="arrow" size={14} /></a> : null}
               </div>
             </details>
           ))}
@@ -221,7 +221,7 @@ export function CollectionTiles({ settings, context }: SectionProps<TilesSetting
   return (
     <Section name="tiles" tone={settings.tone} space={settings.spacing}>
       <SectionHead eyebrow={text(settings.eyebrow)} heading={heading} link={text(settings.link)} linkLabel={text(settings.link_label)} context={context} />
-      {layout === "mosaic" ? list : <Rail label={heading ?? t(context, { en: "Collections", bn: "কালেকশন" })} context={context}>{list}</Rail>}
+      {layout === "mosaic" ? list : <Rail label={heading ?? t(context, { en: "Collections", bn: "কালেকশন", ar: "المجموعات" })} context={context}>{list}</Rail>}
     </Section>
   );
 }
@@ -293,10 +293,10 @@ export function countdownEnd(value: string | null, timeZone: string): number | n
 
 export function Countdown({ end, context, size = "m" }: { end: number; context: Context; size?: "s" | "m" }) {
   const units = [
-    { key: "days", en: "Days", bn: "দিন" },
-    { key: "hours", en: "Hrs", bn: "ঘণ্টা" },
-    { key: "minutes", en: "Min", bn: "মিনিট" },
-    { key: "seconds", en: "Sec", bn: "সেকেন্ড" },
+    { key: "days", en: "Days", bn: "দিন", ar: "أيام" },
+    { key: "hours", en: "Hrs", bn: "ঘণ্টা", ar: "ساعة" },
+    { key: "minutes", en: "Min", bn: "মিনিট", ar: "دقيقة" },
+    { key: "seconds", en: "Sec", bn: "সেকেন্ড", ar: "ثانية" },
   ];
   return (
     <Island name="countdown" hydrate="idle" props={{ end, ...(zeroDigit(context) === "0" ? {} : { zero: zeroDigit(context) }) }} class={cx("noor-timer", `is-${size}`)}>
